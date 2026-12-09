@@ -11,7 +11,7 @@
 <meta property="og:image" content="hero-ferrari.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wdth,wght@75..100,400..900&family=Hanken+Grotesk:wght@300..700&display=swap" rel="stylesheet">
 <style>
   :root{
     --black:#050607;
@@ -27,7 +27,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;background:var(--black);position:relative;color:var(--light);font-size:17px;line-height:1.6;font-weight:350;-webkit-font-smoothing:antialiased}
+  body{font-family:"Hanken Grotesk",system-ui,sans-serif;background:var(--black);position:relative;color:var(--light);font-size:17px;line-height:1.6;font-weight:350;-webkit-font-smoothing:antialiased}
   img,video{display:block;width:100%;height:100%;object-fit:cover}
   a{color:inherit}
   :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
@@ -40,13 +40,13 @@
     @keyframes drift{to{transform:translate3d(6vmax,-4vmax,0) rotate(8deg)}}}
   .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   main,section{background:transparent}
-  .wide{font-variation-settings:var(--wide);font-weight:800;letter-spacing:-.01em;line-height:.95}
+  .wide{font-family:Tektur,"Hanken Grotesk",sans-serif;font-weight:800;letter-spacing:0;line-height:1}
   .pad{padding-left:clamp(20px,4vw,64px);padding-right:clamp(20px,4vw,64px)}
 
   /* ---------- Header ---------- */
   header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding-top:26px}
-  .mark{font-variation-settings:var(--wide);font-weight:800;font-size:20px;text-decoration:none;letter-spacing:.02em}
-  .mark span{font-weight:300;font-variation-settings:"wdth" 100;font-size:14px;margin-left:10px;color:#c9d0d3}
+  .mark{font-family:Tektur,sans-serif;font-weight:900;font-size:22px;text-decoration:none;letter-spacing:.02em}
+  .mark span{font-family:"Hanken Grotesk",sans-serif;font-weight:300;font-size:14px;margin-left:10px;color:#c9d0d3}
   header nav{display:flex;gap:28px;font-size:15px}
   header nav a{text-decoration:none;color:#dfe5e7}
   header nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
@@ -58,7 +58,7 @@
   .col{position:relative;overflow:hidden;background:var(--graphite)}
   .col video{filter:saturate(.85) contrast(1.05)}
   .col::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,7,.55) 0%,rgba(5,6,7,0) 22%,rgba(40,10,70,.25) 60%,rgba(5,6,7,.95) 100%)}
-  .col h1, .col .word{position:absolute;left:clamp(16px,2vw,32px);right:12px;bottom:clamp(28px,6vh,64px);z-index:2;font-size:clamp(26px,4.3vw,76px);font-variation-settings:var(--wide);font-weight:800;line-height:.95}
+  .col h1, .col .word{position:absolute;left:clamp(16px,2vw,32px);right:12px;bottom:clamp(28px,6vh,64px);z-index:2;font-size:clamp(24px,3.7vw,66px);font-family:Tektur,sans-serif;font-weight:900;line-height:1;text-transform:uppercase;letter-spacing:.01em}
   .col .what{position:absolute;left:clamp(16px,2vw,32px);bottom:clamp(12px,2.6vh,26px);z-index:2;font-size:13px;color:#9fdcf0}
   .col .word{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:300% 100%}
   .col:nth-child(1) .word{background-position:0 0}.col:nth-child(2) .word{background-position:50% 0}.col:nth-child(3) .word{background-position:100% 0}
@@ -113,7 +113,7 @@
   .about .body p{margin-bottom:20px;max-width:58ch;color:#c3cad0}
   .about .body p:last-child{margin-bottom:0}
   .about .sign{margin-top:clamp(60px,8vw,110px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-  .about .sign strong{font-variation-settings:var(--wide);font-weight:800;font-size:clamp(20px,2.4vw,36px)}
+  .about .sign strong{font-family:Tektur,sans-serif;font-weight:800;font-size:clamp(20px,2.4vw,36px)}
   .about .sign span{font-size:15px;color:var(--steel)}
 
   /* ---------- Work strip ---------- */
@@ -191,7 +191,7 @@
     <div>
       <p>Specialising in supercars, luxury vehicles and everyday automotive excellence, SKY46 delivers exceptional Paint Protection Film, advanced ceramic coatings and high-end detailing.</p>
       <p class="care">Every vehicle deserves extraordinary care.</p>
-      <a class="btn" href="#contact">Book a consultation</a><a class="btn ghost" href="tel:+35700000000">Call the studio</a>
+      <a class="btn" href="#contact">Book a consultation</a><a class="btn ghost" href="tel:+35796857595">Call the studio</a>
     </div>
   </section>
 
@@ -293,10 +293,10 @@
       <h2 class="wide">Bring your car in.</h2>
       <dl>
         <dt>Address</dt><dd>Mykonou 34, Tseri 2480, Nicosia</dd>
-        <dt>Phone</dt><dd><a href="tel:+35700000000">+357 00 000000</a></dd>
+        <dt>Phone</dt><dd><a href="tel:+35796857595">+357 96 857595</a></dd>
         <dt>Hours</dt><dd>By appointment</dd>
       </dl>
-      <a class="btn" href="tel:+35700000000">Call the studio</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=Sky46+Detail+Center,+Mykonou+34,+Tseri+2480,+Cyprus" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn" href="tel:+35796857595">Call the studio</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=Sky46+Detail+Center,+Mykonou+34,+Tseri+2480,+Cyprus" target="_blank" rel="noopener">Get directions</a>
     </div>
     <div class="map">
       <iframe loading="lazy" title="Map to SKY46 Detail Center" src="https://www.google.com/maps?q=Sky46+Detail+Center,+Mykonou+34,+Tseri+2480,+Cyprus&output=embed"></iframe>
