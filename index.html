@@ -145,11 +145,8 @@
     .contact .map{min-height:340px}
   }
   @media (max-width:640px){
-    /* phones: the three clips stay side by side as tall strips, words run up each one */
-    .hero{height:100svh;min-height:560px}
-    .col .word{writing-mode:vertical-rl;transform:rotate(180deg);left:auto;right:auto;inset:auto auto 22px 50%;translate:-50% 0;font-size:clamp(34px,10.5vw,52px);white-space:nowrap}
-    .col .what{display:none}
-    .col::after{background:linear-gradient(180deg,rgba(5,6,7,.6) 0%,rgba(5,6,7,0) 20%,rgba(5,6,7,0) 45%,rgba(5,6,7,.85) 100%)}
+    .hero{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);height:auto}
+    .col{height:78svh}
     .svc p{grid-column:1/-1}
     .about .sign{margin-top:44px}
     .btn.ghost{margin-left:0;margin-top:10px}
