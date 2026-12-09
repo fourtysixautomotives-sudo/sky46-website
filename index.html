@@ -18,15 +18,28 @@
     --graphite:#1c1f22;
     --light:#eef3f3;      /* the hexagon light wall */
     --steel:#8a949a;
-    --floor:#1fb5b9;      /* the studio floor tiles */
+    --magenta:#c21fe0;    /* SKY46 logo, left to right */
+    --violet:#7b2ff7;
+    --blue:#3a6cf4;
+    --cyan:#00b8e6;
+    --grad:linear-gradient(115deg,var(--magenta) 0%,var(--violet) 35%,var(--blue) 68%,var(--cyan) 100%);
     --wide:"wdth" 125;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;background:var(--black);color:var(--light);font-size:17px;line-height:1.6;font-weight:350;-webkit-font-smoothing:antialiased}
+  body{font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;background:var(--black);position:relative;color:var(--light);font-size:17px;line-height:1.6;font-weight:350;-webkit-font-smoothing:antialiased}
   img,video{display:block;width:100%;height:100%;object-fit:cover}
   a{color:inherit}
-  :focus-visible{outline:2px solid var(--floor);outline-offset:3px}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+  /* one continuous night: logo-coloured light drifting behind every section */
+  body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;
+    background:radial-gradient(40vmax 34vmax at 12% 18%,rgba(194,31,224,.22),transparent 70%),
+               radial-gradient(44vmax 36vmax at 88% 46%,rgba(58,108,244,.20),transparent 70%),
+               radial-gradient(38vmax 30vmax at 30% 92%,rgba(0,184,230,.16),transparent 70%)}
+  @media (prefers-reduced-motion:no-preference){body::before{animation:drift 26s ease-in-out infinite alternate}
+    @keyframes drift{to{transform:translate3d(6vmax,-4vmax,0) rotate(8deg)}}}
+  .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  main,section{background:transparent}
   .wide{font-variation-settings:var(--wide);font-weight:800;letter-spacing:-.01em;line-height:.95}
   .pad{padding-left:clamp(20px,4vw,64px);padding-right:clamp(20px,4vw,64px)}
 
@@ -38,15 +51,17 @@
   header nav a{text-decoration:none;color:#dfe5e7}
   header nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
   .book{border:1px solid rgba(238,243,243,.5);padding:10px 18px;text-decoration:none}
-  .book:hover{background:var(--light);color:var(--black)}
+  .book:hover{background:var(--grad);border-color:transparent}
 
   /* ---------- Hero: three clips, three words ---------- */
-  .hero{position:relative;height:100svh;min-height:620px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--black)}
+  .hero{position:relative;height:100svh;min-height:620px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
   .col{position:relative;overflow:hidden;background:var(--graphite)}
   .col video{filter:saturate(.85) contrast(1.05)}
-  .col::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,7,.55) 0%,rgba(5,6,7,0) 22%,rgba(5,6,7,0) 55%,rgba(5,6,7,.92) 100%)}
+  .col::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,7,.55) 0%,rgba(5,6,7,0) 22%,rgba(40,10,70,.25) 60%,rgba(5,6,7,.95) 100%)}
   .col h1, .col .word{position:absolute;left:clamp(16px,2vw,32px);right:12px;bottom:clamp(28px,6vh,64px);z-index:2;font-size:clamp(26px,4.3vw,76px);font-variation-settings:var(--wide);font-weight:800;line-height:.95}
-  .col .what{position:absolute;left:clamp(16px,2vw,32px);bottom:clamp(12px,2.6vh,26px);z-index:2;font-size:13px;color:#c9d0d3}
+  .col .what{position:absolute;left:clamp(16px,2vw,32px);bottom:clamp(12px,2.6vh,26px);z-index:2;font-size:13px;color:#9fdcf0}
+  .col .word{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:300% 100%}
+  .col:nth-child(1) .word{background-position:0 0}.col:nth-child(2) .word{background-position:50% 0}.col:nth-child(3) .word{background-position:100% 0}
   /* lights switching on, one column at a time */
   @media (prefers-reduced-motion:no-preference){
     .col{animation:on 1.1s steps(1,end) both}
@@ -60,15 +75,16 @@
   .intro h2{font-size:clamp(34px,4.6vw,78px)}
   .intro p{color:#c9d0d3;max-width:52ch;margin-bottom:28px}
   .intro .care{color:var(--light);font-size:20px;font-weight:450}
-  .btn{display:inline-block;background:var(--light);color:var(--black);padding:16px 28px;text-decoration:none;font-weight:600;font-size:16px}
-  .btn:hover{background:var(--floor)}
-  .btn.ghost{background:transparent;color:var(--light);border:1px solid rgba(238,243,243,.45);margin-left:10px}
-  .btn.ghost:hover{border-color:var(--light);background:transparent}
+  .btn{display:inline-block;background:var(--grad);color:#fff;padding:16px 28px;text-decoration:none;font-weight:600;font-size:16px;background-size:150% 100%;transition:background-position .4s}
+  .btn:hover{background-position:100% 0}
+  .btn.ghost{background:rgba(255,255,255,.04);color:var(--light);box-shadow:inset 0 0 0 1px rgba(160,140,255,.45);margin-left:10px}
+  .btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--cyan)}
 
   /* ---------- Services ---------- */
-  .services{border-top:1px solid #2a2e32}
-  .svc{display:grid;grid-template-columns:clamp(90px,11vw,170px) 1fr minmax(0,36ch);gap:clamp(20px,4vw,64px);align-items:center;padding-top:clamp(26px,3.4vw,44px);padding-bottom:clamp(26px,3.4vw,44px);border-bottom:1px solid #2a2e32}
-  .hex{aspect-ratio:1/1.1547;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--graphite)}
+  .services{padding-bottom:20px}
+  .svc{display:grid;grid-template-columns:clamp(90px,11vw,170px) 1fr minmax(0,36ch);gap:clamp(20px,4vw,64px);align-items:center;padding-top:clamp(26px,3.4vw,44px);padding-bottom:clamp(26px,3.4vw,44px)}
+  .hex{aspect-ratio:1/1.1547;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--grad);padding:3px}
+  .hex img{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
   .svc h3{font-size:clamp(28px,4.4vw,72px)}
   .svc p{color:#b7c0c4;font-size:16px}
 
@@ -81,47 +97,44 @@
   .comb .cell{width:var(--s);height:calc(var(--s)*1.1547);margin:var(--g) calc(var(--g)/2) calc(var(--g) - var(--s)*.2887);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--graphite)}
   .comb .row{display:flex;justify-content:center;width:100%}
   .comb .row + .row{}
-  .comb .cell{position:relative}
+    .comb .cell{position:relative;background:var(--grad);padding:3px}
+  .comb .cell>*{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+  .comb .row:nth-child(2) .cell{background:linear-gradient(115deg,var(--blue),var(--cyan),var(--magenta))}
   /* the LED hexagon tubes from the studio wall: lit outlines */
   .comb .glow{background:var(--light);box-shadow:0 0 40px var(--light)}
   .comb .glow::after{content:"";position:absolute;inset:clamp(7px,1vw,12px);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--black)}
   .comb .floor{background:var(--floor)}
 
   /* ---------- About: the lights come on ---------- */
-  .about{background:var(--light);color:var(--black);padding-top:clamp(100px,12vw,170px);padding-bottom:clamp(100px,12vw,170px)}
+  .about{padding-top:clamp(100px,12vw,170px);padding-bottom:clamp(100px,12vw,170px)}
   .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,130px)}
   .about h2{font-size:clamp(34px,5vw,84px);margin-bottom:34px}
   .about .lead{font-size:clamp(20px,1.8vw,26px);line-height:1.45;font-weight:450;max-width:30ch}
-  .about .body p{margin-bottom:20px;max-width:58ch;color:#2b3135}
+  .about .body p{margin-bottom:20px;max-width:58ch;color:#c3cad0}
   .about .body p:last-child{margin-bottom:0}
-  .about .sign{margin-top:clamp(60px,8vw,110px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;border-top:2px solid var(--black);padding-top:22px}
+  .about .sign{margin-top:clamp(60px,8vw,110px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
   .about .sign strong{font-variation-settings:var(--wide);font-weight:800;font-size:clamp(20px,2.4vw,36px)}
-  .about .sign span{font-size:15px}
+  .about .sign span{font-size:15px;color:var(--steel)}
 
   /* ---------- Work strip ---------- */
   .work{padding-top:clamp(100px,12vw,170px);padding-bottom:clamp(60px,8vw,110px)}
   .work h2{font-size:clamp(34px,5vw,84px);margin-bottom:12px}
   .work .hint{color:var(--steel);font-size:15px;margin-bottom:36px}
-  .strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-color:#3a4045 transparent}
+  .strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-color:var(--violet) transparent}
   .strip figure{flex:0 0 clamp(230px,24vw,380px);aspect-ratio:3/4;scroll-snap-align:start;background:var(--graphite)}
   .strip figure:first-child{margin-left:clamp(20px,4vw,64px)}
   .strip figure:last-child{margin-right:clamp(20px,4vw,64px)}
 
   /* ---------- Contact ---------- */
-  .contact{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #2a2e32}
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,4vw,64px);padding-right:clamp(20px,4vw,64px);padding-bottom:clamp(40px,6vw,90px)}
   .contact .info{padding-top:clamp(70px,8vw,120px);padding-bottom:clamp(70px,8vw,120px)}
   .contact h2{font-size:clamp(34px,4.6vw,78px);margin-bottom:44px}
   .contact dl{display:grid;grid-template-columns:auto 1fr;gap:14px 36px;margin-bottom:44px;font-size:18px}
   .contact dt{color:var(--steel)}
-  .contact .map{min-height:460px;background:var(--graphite)}
-  .contact iframe{width:100%;height:100%;min-height:460px;border:0;filter:invert(.92) hue-rotate(180deg) grayscale(.6)}
+  .contact .map{min-height:460px;background:var(--grad);padding:3px;align-self:center}
+  .contact iframe{width:100%;height:100%;min-height:460px;border:0;filter:invert(.92) hue-rotate(200deg) saturate(.7);display:block;background:#fafaf8}
 
-  /* the floor: teal chevrons, like the tiles in the studio */
-  .floor-band{height:44px;background:
-    linear-gradient(135deg,var(--floor) 25%,transparent 25%) -22px 0/44px 44px,
-    linear-gradient(225deg,var(--floor) 25%,transparent 25%) -22px 0/44px 44px,
-    #15181b}
-  footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:30px;font-size:14px;color:var(--steel)}
+  footer{color:var(--steel);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:30px;font-size:14px;color:var(--steel)}
 
   /* ---------- Responsive ---------- */
   @media (max-width:900px){
@@ -238,7 +251,7 @@
     <div class="pad">
       <div class="about-grid">
         <div>
-          <h2 class="wide">Where precision meets excellence.</h2>
+          <h2 class="wide g">Where precision meets excellence.</h2>
           <p class="lead">We believe exceptional automotive care is an art, defined by precision, expertise and an uncompromising commitment to perfection.</p>
         </div>
         <div class="body">
@@ -250,7 +263,7 @@
         </div>
       </div>
       <div class="sign">
-        <strong>Exceptional cars. Exceptional care. No compromises.</strong>
+        <strong class="g">Exceptional cars. Exceptional care. No compromises.</strong>
         <span>SKY46 Detail Center, Tseri</span>
       </div>
     </div>
@@ -291,7 +304,6 @@
   </section>
 </main>
 
-<div class="floor-band" aria-hidden="true"></div>
 <footer class="pad">
   <span>© 2026 Fourtysix Automotives Ltd</span>
   <span>Mykonou 34, Tseri 2480, Cyprus</span>
