@@ -3,131 +3,313 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sky46 Detail Center | Car Wash & Detailing in Tseri, Nicosia</title>
-<meta name="description" content="Sky46 Detail Center – hand car wash, interior and exterior detailing in Tseri, Nicosia. Mykonou 34, Tseri 2480.">
+<title>SKY46 Detail Center | PPF, Ceramic Coating & Premium Detailing in Cyprus</title>
+<meta name="description" content="Premium automotive detailing and protection in Cyprus. Paint Protection Film (PPF), ceramic coatings, paint correction and high-end detailing for supercars, luxury and everyday vehicles. Tseri, Nicosia.">
+<meta property="og:title" content="SKY46 Detail Center — Precision. Protection. Perfection.">
+<meta property="og:description" content="Premium automotive detailing & protection in Cyprus.">
+<meta property="og:image" content="images/hero-ferrari.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0b0d10;--panel:#14181d;--line:#232a31;--text:#eef1f4;--muted:#9aa4ae;--accent:#3fa9ff;}
+  :root{
+    --bg:#060708; --bg2:#0c0e11; --panel:#111418; --line:rgba(255,255,255,.08);
+    --text:#f2f3f5; --muted:#8d96a0; --teal:#19c6cc;
+    --grad:linear-gradient(100deg,#7b3cff 0%,#3b6bff 50%,#19c6cc 100%);
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-weight:300;-webkit-font-smoothing:antialiased}
+  img{display:block;width:100%;height:100%;object-fit:cover}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-  header{position:sticky;top:0;z-index:10;background:rgba(11,13,16,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-weight:800;letter-spacing:.04em;font-size:20px}
-  .logo span{color:var(--accent)}
-  nav ul{display:flex;gap:28px;list-style:none;font-size:15px;color:var(--muted)}
-  nav ul a:hover{color:var(--text)}
-  .btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:.2s}
-  .btn-primary{background:var(--accent);color:#04121f}
-  .btn-primary:hover{filter:brightness(1.1)}
-  .btn-ghost{border:1px solid var(--line)}
-  .btn-ghost:hover{border-color:var(--muted)}
-  .hero{padding:110px 0 90px;background:radial-gradient(900px 400px at 70% 0%,rgba(63,169,255,.18),transparent 70%)}
-  .eyebrow{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
-  h1{font-size:clamp(38px,6vw,64px);line-height:1.08;margin:16px 0 20px;max-width:760px}
-  .hero p{color:var(--muted);font-size:19px;max-width:580px;margin-bottom:34px}
-  .hero .gr{display:block;font-size:16px;margin-top:6px}
-  .cta{display:flex;gap:14px;flex-wrap:wrap}
-  section{padding:90px 0;border-top:1px solid var(--line)}
-  h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
-  .sub{color:var(--muted);margin-bottom:44px;max-width:560px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
-  .card .num{color:var(--accent);font-weight:700;font-size:14px;margin-bottom:14px}
-  .card h3{font-size:20px;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:15px}
-  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
-  .why h3{font-size:18px;margin-bottom:6px}
-  .why p{color:var(--muted);font-size:15px}
-  .visit{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  .info{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:32px}
-  .info dt{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin-top:18px}
-  .info dt:first-child{margin-top:0}
-  .info dd{font-size:18px;margin-top:4px}
-  .map{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:320px}
-  .map iframe{width:100%;height:100%;min-height:320px;border:0;filter:grayscale(.3) invert(.9) hue-rotate(180deg)}
-  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-  @media(max-width:760px){nav ul{display:none}.visit{grid-template-columns:1fr}.hero{padding:80px 0 70px}}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+  .display{font-family:Syncopate,Inter,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--teal);font-weight:500}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* Nav */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  header.scrolled{background:rgba(6,7,8,.88);backdrop-filter:blur(12px);border-color:var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{font-family:Syncopate,sans-serif;font-weight:700;font-size:17px;letter-spacing:.14em}
+  .logo small{display:block;font-family:Inter,sans-serif;font-size:9px;letter-spacing:.42em;color:var(--muted);font-weight:500;margin-top:2px}
+  nav ul{display:flex;gap:36px;list-style:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#c8cdd3}
+  nav ul a:hover{color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;border:1px solid rgba(255,255,255,.25);transition:.25s}
+  .btn:hover{border-color:#fff;background:rgba(255,255,255,.05)}
+  .btn-solid{background:#fff;color:#000;border-color:#fff}
+  .btn-solid:hover{background:transparent;color:#fff}
+
+  /* Hero */
+  .hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden}
+  .hero-copy{display:flex;flex-direction:column;justify-content:center;padding:140px 56px 80px max(28px,calc((100vw - 1240px)/2 + 28px));position:relative;z-index:2}
+  .hero h1{font-size:clamp(30px,3.6vw,54px);line-height:1.12;margin:26px 0 28px}
+  .hero h1 span{display:block}
+  .hero .lead{font-size:20px;color:#fff;font-weight:400;margin-bottom:14px}
+  .hero p.body{color:var(--muted);max-width:520px;font-size:16px;margin-bottom:40px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-media{position:relative}
+  .hero-media::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(6,7,8,.2) 35%,transparent 60%);z-index:1}
+  .hero-media::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(0deg,var(--bg),transparent);z-index:1}
+  .hero-media img{object-position:center 55%}
+  .tagline{position:absolute;bottom:34px;right:36px;z-index:2;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#c8cdd3}
+
+  /* Sections */
+  section{padding:130px 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:64px;flex-wrap:wrap}
+  .head h2{font-size:clamp(24px,2.8vw,40px);line-height:1.2;margin-top:18px;max-width:680px}
+  .head p{color:var(--muted);max-width:420px}
+
+  /* Services */
+  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--line)}
+  .svc{background:var(--bg);position:relative;overflow:hidden}
+  .svc .img{aspect-ratio:3/4;overflow:hidden}
+  .svc .img img{transition:transform 1s ease}
+  .svc:hover .img img{transform:scale(1.06)}
+  .svc .txt{padding:30px 28px 38px}
+  .svc .n{font-size:12px;color:var(--teal);letter-spacing:.2em}
+  .svc h3{font-family:Syncopate,sans-serif;font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:12px 0 12px;line-height:1.5}
+  .svc p{color:var(--muted);font-size:15px}
+
+  /* About */
+  .about{background:var(--bg2)}
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:90px;align-items:start}
+  .about-imgs{position:sticky;top:110px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .about-imgs div{aspect-ratio:3/4;overflow:hidden}
+  .about-imgs div:nth-child(2){margin-top:70px}
+  .about h2{font-size:clamp(24px,2.8vw,40px);line-height:1.2;margin:18px 0 34px}
+  .about p{color:#b9c0c7;margin-bottom:22px;font-size:17px}
+  .about p.big{font-size:21px;color:#fff;font-weight:400;line-height:1.55}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin:44px 0;border:1px solid var(--line)}
+  .pillars div{background:var(--bg2);padding:26px 22px}
+  .pillars b{display:block;font-family:Syncopate,sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;font-weight:700}
+  .pillars span{color:var(--muted);font-size:14px}
+
+  /* Statement */
+  .statement{position:relative;padding:170px 0;text-align:center;overflow:hidden}
+  .statement img{position:absolute;inset:0;opacity:.28;object-position:center 40%}
+  .statement::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(6,7,8,.3),var(--bg) 80%)}
+  .statement .wrap{position:relative;z-index:2}
+  .statement h2{font-size:clamp(22px,3.4vw,46px);line-height:1.35;max-width:980px;margin:0 auto}
+  .statement p{margin-top:30px;color:#c8cdd3;letter-spacing:.3em;text-transform:uppercase;font-size:12px}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:10px}
+  .gallery figure{overflow:hidden;position:relative;background:var(--panel)}
+  .gallery figure img{transition:transform 1s ease,filter .5s}
+  .gallery figure:hover img{transform:scale(1.05)}
+  .gallery .tall{grid-row:span 2}
+  .gallery .wide{grid-column:span 2}
+
+  /* Contact */
+  .contact{background:var(--bg2)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+  .contact-info{padding:56px}
+  .contact-info h2{font-size:clamp(24px,2.6vw,36px);line-height:1.25;margin:18px 0 40px}
+  .contact-info dl dt{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:26px}
+  .contact-info dl dt:first-child{margin-top:0}
+  .contact-info dl dd{font-size:19px;margin-top:6px;font-weight:400}
+  .contact-info .cta{margin-top:44px;display:flex;gap:12px;flex-wrap:wrap}
+  .map{min-height:460px}
+  .map iframe{width:100%;height:100%;min-height:460px;border:0;filter:invert(.92) hue-rotate(180deg) grayscale(.5) contrast(.9)}
+
+  footer{padding:60px 0 40px;border-top:1px solid var(--line)}
+  .foot{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+  .foot .sign{font-family:Syncopate,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;line-height:2}
+  .foot small{color:var(--muted);font-size:13px;display:block;text-align:right}
+  .bar{height:2px;background:var(--grad);opacity:.9}
+
+  /* Reveal */
+  .r{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
+  .r.in{opacity:1;transform:none}
+
+  @media(max-width:1020px){
+    .services{grid-template-columns:repeat(2,1fr)}
+    .about-grid{grid-template-columns:1fr;gap:60px}
+    .about-imgs{position:static}
+    .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:220px}
+    .contact-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:860px){
+    nav ul{display:none}
+    .hero{grid-template-columns:1fr}
+    .hero-media{position:absolute;inset:0}
+    .hero-media::before{background:linear-gradient(0deg,var(--bg) 8%,rgba(6,7,8,.55) 60%,rgba(6,7,8,.35))}
+    .hero-copy{padding:150px 28px 70px;justify-content:flex-end;min-height:100vh}
+    .tagline{display:none}
+    section{padding:90px 0}
+    .pillars{grid-template-columns:1fr}
+    .contact-info{padding:36px 26px}
+  }
+  @media(max-width:520px){
+    .services{grid-template-columns:1fr}
+    .gallery{grid-auto-rows:180px}
+    .gallery .wide{grid-column:span 2}
+    nav .btn{display:none}
+  }
 </style>
 </head>
 <body>
 
-<header>
+<header id="top">
   <nav class="wrap">
-    <a href="#" class="logo">SKY<span>46</span> DETAIL CENTER</a>
+    <a href="#" class="logo">SKY46<small>Detail Center</small></a>
     <ul>
       <li><a href="#services">Services</a></li>
-      <li><a href="#why">Why us</a></li>
-      <li><a href="#visit">Visit</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
-    <a href="tel:+35700000000" class="btn btn-primary" style="padding:10px 20px">Call now</a>
+    <a href="#contact" class="btn">Book a consultation</a>
   </nav>
 </header>
 
 <main>
-  <section class="hero" style="border-top:0">
-    <div class="wrap">
-      <div class="eyebrow">Car wash &amp; detailing · Tseri, Nicosia</div>
-      <h1>Your car, cleaner than the day you bought it.</h1>
-      <p>Hand wash, interior care and full detailing done properly, by people who care about cars.
-        <span class="gr">Πλύσιμο και περιποίηση αυτοκινήτου στο Τσέρι.</span></p>
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <div class="hero-copy">
+      <div class="eyebrow">Premium automotive detailing &amp; protection · Cyprus</div>
+      <h1 class="display"><span>Precision.</span><span>Protection.</span><span class="grad-text">Perfection.</span></h1>
+      <p class="lead">Every vehicle deserves extraordinary care.</p>
+      <p class="body">Specialising in supercars, luxury vehicles and everyday automotive excellence, SKY46 delivers exceptional Paint Protection Film, advanced ceramic coatings and high-end detailing.</p>
       <div class="cta">
-        <a href="tel:+35700000000" class="btn btn-primary">Book by phone</a>
-        <a href="https://www.google.com/maps/dir/?api=1&destination=Sky46+Detail+Center,+Mykonou+34,+Tseri+2480,+Cyprus" target="_blank" rel="noopener" class="btn btn-ghost">Get directions</a>
+        <a href="#contact" class="btn btn-solid">Book a consultation</a>
+        <a href="#services" class="btn">Our services</a>
       </div>
+    </div>
+    <div class="hero-media">
+      <img src="images/hero-ferrari.jpg" alt="Black Ferrari in the SKY46 studio under hexagon lighting" fetchpriority="high">
+      <div class="tagline">No shortcuts · No compromises</div>
     </div>
   </section>
 
+  <!-- SERVICES -->
   <section id="services">
     <div class="wrap">
-      <h2>Services</h2>
-      <p class="sub">From a quick wash to a full detail. Call us and we’ll recommend what your car needs.</p>
-      <div class="grid">
-        <div class="card"><div class="num">01</div><h3>Hand car wash</h3><p>Careful exterior hand wash and dry with premium microfiber, wheels and tyres included.</p></div>
-        <div class="card"><div class="num">02</div><h3>Interior cleaning</h3><p>Vacuum, dashboard, panels, glass and mats cleaned inside and out.</p></div>
-        <div class="card"><div class="num">03</div><h3>Full detail</h3><p>Deep clean of the whole car, inside and out, for a showroom finish.</p></div>
-        <div class="card"><div class="num">04</div><h3>Paint care</h3><p>Polish and protection to bring back gloss and keep your paint looking new.</p></div>
+      <div class="head r">
+        <div>
+          <div class="eyebrow">What we do</div>
+          <h2 class="display">Protection &amp; enhancement, done properly.</h2>
+        </div>
+        <p>Each service is designed to enhance your vehicle’s appearance, preserve its original finish and provide outstanding long-term protection.</p>
+      </div>
+    </div>
+    <div class="services r">
+      <article class="svc">
+        <div class="img"><img src="images/ppf-detail.jpg" alt="Paint Protection Film on a white Lamborghini Aventador SVJ" loading="lazy"></div>
+        <div class="txt"><div class="n">01</div><h3>Paint Protection Film</h3><p>Advanced PPF installations that shield your paint from chips, scratches and the elements, while keeping the original finish untouched.</p></div>
+      </article>
+      <article class="svc">
+        <div class="img"><img src="images/ceramic-gloss.jpg" alt="Deep gloss finish on a black Ferrari after ceramic coating" loading="lazy"></div>
+        <div class="txt"><div class="n">02</div><h3>Ceramic Coatings</h3><p>Premium ceramic coatings for deep, lasting gloss and a surface that stays cleaner and protected for longer.</p></div>
+      </article>
+      <article class="svc">
+        <div class="img"><img src="images/paint-correction.jpg" alt="Mirror reflections on corrected black paintwork" loading="lazy"></div>
+        <div class="txt"><div class="n">03</div><h3>Paint Correction</h3><p>Professional correction that removes swirls and imperfections to restore clarity, depth and a flawless reflection.</p></div>
+      </article>
+      <article class="svc">
+        <div class="img"><img src="images/wheel-detail.jpg" alt="Detailed gold forged wheel and brake caliper" loading="lazy"></div>
+        <div class="txt"><div class="n">04</div><h3>High-End Detailing</h3><p>Meticulous inside-and-out detailing, from surface preparation to the finishing touches, for every kind of car.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="wrap about-grid">
+      <div class="about-imgs r">
+        <div><img src="images/studio.jpg" alt="Inside the SKY46 Detail Center studio" loading="lazy"></div>
+        <div><img src="images/aventador-svj.jpg" alt="White Lamborghini Aventador SVJ in the SKY46 studio" loading="lazy"></div>
+      </div>
+      <div class="r">
+        <div class="eyebrow">SKY46 Detail Center</div>
+        <h2 class="display">Where precision meets excellence.</h2>
+        <p class="big">At SKY46, we believe exceptional automotive care is an art, defined by precision, expertise and an uncompromising commitment to perfection.</p>
+        <p>We specialise in supercars, exotic and luxury automobiles, and high-performance cars. We understand the knowledge, technical skill and attention to detail it takes to work on some of the world’s most exclusive vehicles.</p>
+        <p>Our expertise extends far beyond the extraordinary. Whether it’s an exotic supercar, a luxury SUV or an everyday vehicle, every car entrusted to us receives the same dedication, precision and premium level of care.</p>
+        <div class="pillars">
+          <div><b>Individual</b><span>No two vehicles, and no two owners, are the same. Every project is approached on its own.</span></div>
+          <div><b>Meticulous</b><span>From surface preparation to the final finishing detail, driven by experience and patience.</span></div>
+          <div><b>Uncompromising</b><span>No shortcuts. No ordinary results. Craftsmanship and consistency, every time.</span></div>
+        </div>
+        <p>Our ambition is not simply to meet expectations, but to set a higher standard for premium automotive care in Cyprus.</p>
       </div>
     </div>
   </section>
 
-  <section id="why">
+  <!-- STATEMENT -->
+  <section class="statement">
+    <img src="images/huracan-pair.jpg" alt="" loading="lazy">
+    <div class="wrap r">
+      <h2 class="display">Detailing isn’t just about appearance. It’s about protecting what matters.</h2>
+      <p>Exceptional cars · Exceptional care · No compromises</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
     <div class="wrap">
-      <h2>Why Sky46</h2>
-      <p class="sub">Guaranteed the best service.</p>
-      <div class="why">
-        <div><h3>Done by hand</h3><p>No rushed tunnels. Every car is washed and finished by hand.</p></div>
-        <div><h3>Pro-grade products</h3><p>Professional detailing products and towels that are safe on your paint.</p></div>
-        <div><h3>Easy to reach</h3><p>Right in Tseri, with easy access from Nicosia.</p></div>
+      <div class="head r">
+        <div>
+          <div class="eyebrow">Gallery</div>
+          <h2 class="display">Recent work.</h2>
+        </div>
+        <p>A selection of the vehicles that have passed through our studio.</p>
+      </div>
+      <div class="gallery r">
+        <figure class="tall"><img src="images/ferrari-rear.jpg" alt="Black Ferrari rear view" loading="lazy"></figure>
+        <figure class="tall"><img src="images/audi-rs-satin.jpg" alt="Satin black Audi RS" loading="lazy"></figure>
+        <figure class="wide"><img src="images/sky46-huracan.jpg" alt="Yellow Lamborghini Huracán in SKY46 livery" loading="lazy" style="object-position:center 60%"></figure>
+        <figure class="wide"><img src="images/porsche-911-blue.jpg" alt="Blue Porsche 911" loading="lazy" style="object-position:center 60%"></figure>
+        <figure class="tall"><img src="images/lamborghini-exhaust.jpg" alt="Lamborghini exhaust detail" loading="lazy"></figure>
+        <figure class="tall"><img src="images/ferrari-f430.jpg" alt="Red Ferrari F430" loading="lazy"></figure>
+        <figure><img src="images/audi-r8.jpg" alt="Black Audi R8" loading="lazy"></figure>
+        <figure><img src="images/bmw-m3.jpg" alt="Blue BMW M3" loading="lazy"></figure>
+        <figure class="wide"><img src="images/porsche-911-black.jpg" alt="Black Porsche 911" loading="lazy" style="object-position:center 65%"></figure>
+        <figure class="wide"><img src="images/sky46-engine-bay.jpg" alt="SKY46 branded engine bay" loading="lazy"></figure>
       </div>
     </div>
   </section>
 
-  <section id="visit">
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
     <div class="wrap">
-      <h2>Visit us</h2>
-      <p class="sub">Drop by or call ahead to book your slot.</p>
-      <div class="visit">
-        <dl class="info">
-          <dt>Address</dt><dd>Mykonou 34, Tseri 2480, Cyprus</dd>
-          <dt>Phone</dt><dd><a href="tel:+35700000000">+357 00 000000</a></dd>
-          <dt>Opening hours</dt><dd>Mon–Sat · 00:00–00:00</dd>
-        </dl>
+      <div class="contact-grid r">
+        <div class="contact-info">
+          <div class="eyebrow">Visit the studio</div>
+          <h2 class="display">Let’s talk about your car.</h2>
+          <dl>
+            <dt>Address</dt><dd>Mykonou 34, Tseri 2480, Nicosia, Cyprus</dd>
+            <dt>Phone</dt><dd><a href="tel:+35700000000">+357 00 000000</a></dd>
+            <dt>Opening hours</dt><dd>By appointment</dd>
+          </dl>
+          <div class="cta">
+            <a href="tel:+35700000000" class="btn btn-solid">Call us</a>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Sky46+Detail+Center,+Mykonou+34,+Tseri+2480,+Cyprus" target="_blank" rel="noopener" class="btn">Get directions</a>
+          </div>
+        </div>
         <div class="map">
-          <iframe loading="lazy" title="Sky46 Detail Center map" src="https://www.google.com/maps?q=Sky46+Detail+Center,+Mykonou+34,+Tseri+2480,+Cyprus&output=embed"></iframe>
+          <iframe loading="lazy" title="SKY46 Detail Center location" src="https://www.google.com/maps?q=Sky46+Detail+Center,+Mykonou+34,+Tseri+2480,+Cyprus&output=embed"></iframe>
         </div>
       </div>
     </div>
   </section>
 </main>
 
+<div class="bar"></div>
 <footer>
-  <div class="wrap">
-    <span>© 2026 Sky46 Detail Center · Fourtysix Automotives Ltd</span>
-    <span>Mykonou 34, Tseri 2480, Cyprus</span>
+  <div class="wrap foot">
+    <div class="sign">SKY46 Detail Center<br><span class="grad-text">Exceptional cars. Exceptional care. No compromises.</span></div>
+    <small>© 2026 Fourtysix Automotives Ltd<br>Mykonou 34, Tseri 2480, Cyprus</small>
   </div>
 </footer>
 
+<script>
+  const h=document.getElementById('top');
+  const onScroll=()=>h.classList.toggle('scrolled',scrollY>40);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.r').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
