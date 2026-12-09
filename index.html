@@ -11,7 +11,7 @@
 <meta property="og:image" content="hero-ferrari.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tektur:wdth,wght@75..100,400..900&family=Hanken+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wdth,wght@75..100,400..900&display=swap" rel="stylesheet">
 <style>
   :root{
     --black:#050607;
@@ -27,7 +27,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:"Hanken Grotesk",system-ui,sans-serif;background:var(--black);position:relative;color:var(--light);font-size:17px;line-height:1.6;font-weight:350;-webkit-font-smoothing:antialiased}
+  body{font-family:Tektur,system-ui,sans-serif;letter-spacing:.01em;background:var(--black);position:relative;color:var(--light);font-size:17px;line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased}
   img,video{display:block;width:100%;height:100%;object-fit:cover}
   a{color:inherit}
   :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
@@ -40,13 +40,13 @@
     @keyframes drift{to{transform:translate3d(6vmax,-4vmax,0) rotate(8deg)}}}
   .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   main,section{background:transparent}
-  .wide{font-family:Tektur,"Hanken Grotesk",sans-serif;font-weight:800;letter-spacing:0;line-height:1}
+  .wide{font-family:Tektur,sans-serif;font-weight:800;letter-spacing:0;line-height:1}
   .pad{padding-left:clamp(20px,4vw,64px);padding-right:clamp(20px,4vw,64px)}
 
   /* ---------- Header ---------- */
   header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding-top:26px}
   .mark{font-family:Tektur,sans-serif;font-weight:900;font-size:22px;text-decoration:none;letter-spacing:.02em}
-  .mark span{font-family:"Hanken Grotesk",sans-serif;font-weight:300;font-size:14px;margin-left:10px;color:#c9d0d3}
+  .mark span{font-weight:400;font-size:14px;margin-left:10px;color:#c9d0d3}
   header nav{display:flex;gap:28px;font-size:15px}
   header nav a{text-decoration:none;color:#dfe5e7}
   header nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
