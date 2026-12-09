@@ -89,7 +89,7 @@
   .svc p{color:#b7c0c4;font-size:16px}
 
   /* ---------- Studio honeycomb ---------- */
-  .studio{padding-top:clamp(100px,12vw,170px);padding-bottom:clamp(100px,12vw,170px);overflow:hidden}
+  .studio{padding-top:clamp(100px,12vw,170px);padding-bottom:clamp(40px,5vw,80px);overflow:hidden}
   .studio-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,70px)}
   .studio-head h2{font-size:clamp(34px,5vw,84px)}
   .studio-head p{color:#b7c0c4;max-width:40ch}
@@ -145,11 +145,22 @@
     .contact .map{min-height:340px}
   }
   @media (max-width:640px){
-    .hero{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);height:auto}
-    .col{height:78svh}
+    /* phones: the three clips stay side by side as tall strips, words run up each one */
+    .hero{height:100svh;min-height:560px}
+    .col .word{writing-mode:vertical-rl;transform:rotate(180deg);left:auto;right:auto;inset:auto auto 22px 50%;translate:-50% 0;font-size:clamp(34px,10.5vw,52px);white-space:nowrap}
+    .col .what{display:none}
+    .col::after{background:linear-gradient(180deg,rgba(5,6,7,.6) 0%,rgba(5,6,7,0) 20%,rgba(5,6,7,0) 45%,rgba(5,6,7,.85) 100%)}
+    .svc p{grid-column:1/-1}
+    .about .sign{margin-top:44px}
     .btn.ghost{margin-left:0;margin-top:10px}
-    .comb{--s:30vw;--g:0px;width:100%;max-width:none}
-    .comb .row{justify-content:center}
+    /* phones: only whole hexagons, 3-2-3 */
+    .comb{--s:calc((100vw - 24px)/3);--g:0px;width:100%;max-width:none}
+    .comb .row:nth-child(1) .cell:nth-child(1),.comb .row:nth-child(1) .cell:nth-child(5),
+    .comb .row:nth-child(2) .cell:nth-child(1),.comb .row:nth-child(2) .cell:nth-child(4),
+    .comb .row:nth-child(3) .cell:nth-child(1),.comb .row:nth-child(3) .cell:nth-child(5){display:none}
+    .studio{padding-top:72px;padding-bottom:40px}
+    .about,.work{padding-top:72px;padding-bottom:72px}
+    .intro{padding-top:64px;padding-bottom:64px}
     .mark span{display:none}
     .book{padding:8px 12px;font-size:14px}
   }
