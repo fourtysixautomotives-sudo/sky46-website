@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | SKY46 Detail Center</title>
+<meta name="description" content="Professional car detailing products chosen and used by SKY46 Detail Center, Cyprus. Pick up at the studio in Tseri or get them delivered.">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wdth,wght@75..100,400..900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#050607; --panel:#0d0f12; --panel2:#15181c; --line:#23272d;
+    --light:#eef3f3; --steel:#8a949a;
+    --purple:#9a4fc0; --indigo:#6f7fdc; --sky:#4fb0e6; --cyan:#3fe0f0;
+    --grad:linear-gradient(115deg,var(--purple),var(--indigo) 35%,var(--sky) 68%,var(--cyan));
+    --hex:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  body{font-family:Tektur,system-ui,sans-serif;background:var(--black);color:var(--light);font-size:16px;line-height:1.6;letter-spacing:.01em;position:relative;overflow-x:clip}
+  body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;
+    background:radial-gradient(40vmax 34vmax at 12% 18%,rgba(154,79,192,.22),transparent 70%),
+               radial-gradient(44vmax 36vmax at 88% 60%,rgba(111,127,220,.18),transparent 70%),
+               radial-gradient(38vmax 30vmax at 30% 95%,rgba(63,224,240,.12),transparent 70%)}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button,input,select,textarea{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+  .pad{padding-left:clamp(20px,4vw,64px);padding-right:clamp(20px,4vw,64px)}
+  .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:22px;padding-bottom:22px;position:sticky;top:0;z-index:20;background:rgba(5,6,7,.82);backdrop-filter:blur(10px)}
+  .mark{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;text-decoration:none}
+  .mark img{width:34px}
+  .mark span{font-weight:400;font-size:14px;color:#c9d0d3}
+  header nav{display:flex;gap:28px;font-size:15px}
+  header nav a{text-decoration:none;color:#dfe5e7}
+  header nav a[aria-current]{color:#fff;box-shadow:0 2px 0 var(--cyan)}
+  .cartbtn{background:var(--grad);border:0;color:#fff;padding:10px 18px;font-weight:600;cursor:pointer;display:flex;gap:8px;align-items:center;min-height:44px}
+  .count{background:#fff;color:var(--black);border-radius:99px;font-size:13px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+
+  .hero{padding-top:clamp(40px,7vw,90px);padding-bottom:clamp(30px,4vw,50px);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+  .hero h1{font-size:clamp(36px,5.4vw,84px);font-weight:900;line-height:1}
+  .hero p{color:#c3cad0;max-width:46ch}
+  .perks{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px;color:#9fdcf0;font-size:14px}
+
+  .chips{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:26px}
+  .chip{border:0;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line);padding:9px 16px;cursor:pointer;white-space:nowrap;min-height:40px}
+  .chip[aria-pressed=true]{background:var(--grad);box-shadow:none;color:#fff}
+  .tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .tools input{background:var(--panel);border:1px solid var(--line);padding:10px 14px;min-height:44px;width:min(320px,100%);font-size:16px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding-bottom:90px}
+  .card{background:var(--panel);border:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;position:relative;color:inherit;padding:0}
+  .card .ph{aspect-ratio:1;background:var(--panel2);position:relative;overflow:hidden}
+  .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .card:hover .ph img{transform:scale(1.05)}
+  .card .ph .none{position:absolute;inset:0;display:grid;place-items:center}
+  .card .ph .none img{width:34%;height:auto;opacity:.5}
+  .card .b{padding:16px 16px 18px;display:grid;gap:4px}
+  .card .brand{font-size:13px;color:var(--steel)}
+  .card .n{font-weight:600;line-height:1.3}
+  .price{display:flex;gap:10px;align-items:baseline;margin-top:6px}
+  .price b{font-size:20px}
+  .price s{color:var(--steel);font-size:14px}
+  .tag{position:absolute;top:12px;left:12px;font-size:12px;padding:3px 10px;background:var(--black)}
+  .tag.sale{background:var(--grad);color:#fff}
+  .empty{grid-column:1/-1;text-align:center;padding:70px 20px;color:#c3cad0}
+  .empty img{width:90px;margin:0 auto 18px;opacity:.8}
+
+  /* drawers */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:40;display:none}
+  .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(520px,100vw);background:var(--panel);z-index:50;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+  .open .scrim{display:block}.open .drawer{transform:none}
+  .dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+  .dh h2{font-size:20px}
+  .x{background:var(--panel2);border:0;min-width:44px;min-height:44px;cursor:pointer;font-size:20px}
+  .db{flex:1;overflow-y:auto;padding:20px 22px}
+  .df{padding:16px 22px;border-top:1px solid var(--line)}
+  .btn{display:inline-flex;justify-content:center;align-items:center;background:var(--grad);border:0;color:#fff;padding:14px 22px;font-weight:600;cursor:pointer;min-height:48px;text-decoration:none}
+  .btn.w{width:100%}
+  .btn.ghost{background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line)}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .gal{display:grid;gap:8px;margin-bottom:18px}
+  .gal .main{aspect-ratio:1;object-fit:cover;width:100%;background:var(--panel2)}
+  .thumbs{display:flex;gap:8px;overflow-x:auto}
+  .thumbs button{border:0;padding:0;background:none;cursor:pointer;flex:none}
+  .thumbs img{width:64px;height:64px;object-fit:cover;opacity:.6}
+  .thumbs button[aria-current] img{opacity:1;outline:2px solid var(--cyan)}
+  .desc{color:#c3cad0;white-space:pre-line;margin-top:14px}
+  .stock{font-size:14px;color:#9fdcf0;margin-top:6px}
+  .stock.low{color:#f2b84b}.stock.out{color:#ff7a86}
+  .qty{display:flex;align-items:center;gap:0;border:1px solid var(--line);width:max-content}
+  .qty button{background:var(--panel2);border:0;width:44px;height:44px;cursor:pointer;font-size:18px}
+  .qty span{min-width:40px;text-align:center}
+  .line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .line img,.line .ph0{width:64px;height:64px;object-fit:cover;background:var(--panel2)}
+  .line .rm{background:none;border:0;color:var(--steel);cursor:pointer;text-decoration:underline;font-size:13px;margin-top:4px}
+  .sum{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:16px 0}
+  .sum .t{font-weight:800;font-size:20px}
+  .f{display:grid;gap:6px;margin-bottom:14px}
+  .f label{font-size:14px;color:#c3cad0}
+  .f input,.f textarea,.f select{background:var(--black);border:1px solid var(--line);padding:12px;font-size:16px;width:100%}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .opt{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);margin-bottom:10px;cursor:pointer}
+  .opt input{margin-top:5px;accent-color:var(--sky);width:18px;height:18px}
+  .opt small{display:block;color:var(--steel)}
+  .note{font-size:14px;color:#c3cad0;background:var(--panel2);padding:12px 14px;margin:12px 0}
+  .err{color:#ff7a86;min-height:22px;margin-bottom:8px}
+  .done{text-align:center;padding:30px 0}
+  .done img{width:80px;margin:0 auto 18px}
+  footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:30px;font-size:14px;color:var(--steel)}
+  @media(max-width:900px){header nav{display:none}.hero{grid-template-columns:1fr}.mark span{display:none}}
+  @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .b{padding:12px}.price b{font-size:17px}.row2{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="pad">
+  <a class="mark" href="../"><img src="../logo.png" alt="">SKY46<span>Detail Center</span></a>
+  <nav aria-label="Main">
+    <a href="../#services">Services</a>
+    <a href="../#studio">Studio</a>
+    <a href="./" aria-current="page">Shop</a>
+    <a href="../#contact">Contact</a>
+  </nav>
+  <button class="cartbtn" id="cartbtn" aria-label="Open cart">Cart <span class="count" id="count">0</span></button>
+</header>
+
+<main>
+  <section class="hero pad">
+    <h1>The products we <span class="g">trust on supercars.</span></h1>
+    <div>
+      <p>Professional detailing products, chosen and used every day in our studio in Tseri. Pick them up at the studio or have them delivered anywhere in Cyprus.</p>
+      <div class="perks"><span id="perk-ship">Delivery across Cyprus</span><span>Free pickup at the studio</span><span>Advice from our detailers</span></div>
+    </div>
+  </section>
+
+  <section class="pad" aria-label="Products">
+    <div class="tools"><div class="chips" id="chips" role="group" aria-label="Categories"></div><input id="q" type="search" placeholder="Search products" aria-label="Search products"></div>
+    <div class="grid" id="grid"><p class="empty">Loading products…</p></div>
+  </section>
+</main>
+
+<footer class="pad"><span>© 2026 Fourtysix Automotives Ltd · SKY46 Detail Center</span><span>Mykonou 34, Tseri 2480, Cyprus · +357 96 857595</span></footer>
+
+<div id="dw"><div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle"></aside></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>
+{
+const SB_URL = "https://dtrruudextqgguxgdcbn.supabase.co";
+const SB_KEY = "sb_publishable_lrJb703VCoYerMHvGcDUBg_G-8HzDHO";
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = n => '€' + (Number(n)||0).toLocaleString('en-IE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null;
+
+const S = { products:[], categories:[], settings:{}, cat:'', q:'' };
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('sky46cart')||'[]'); } catch {}
+const saveCart = () => { try { localStorage.setItem('sky46cart', JSON.stringify(cart)); } catch {} ; $('#count').textContent = cart.reduce((s,l)=>s+l.qty,0); };
+const prod = id => S.products.find(p=>p.id===id);
+
+async function load(){
+  if(!sb) throw new Error('offline');
+  const [p,c,s] = await Promise.all([
+    sb.from('products').select('*').eq('active',true).order('created_at',{ascending:false}),
+    sb.from('categories').select('*').order('position'),
+    sb.from('settings').select('*').eq('id',1).maybeSingle()]);
+  if(p.error) throw p.error;
+  S.products = p.data||[]; S.categories = c.data||[]; S.settings = s.data||{};
+  cart = cart.filter(l=>prod(l.id)); saveCart();
+  if(S.settings.free_shipping_over) $('#perk-ship').textContent = 'Free delivery over ' + eur(S.settings.free_shipping_over);
+}
+
+function chips(){
+  const used = S.categories.filter(c=>S.products.some(p=>p.category_id===c.id));
+  $('#chips').innerHTML = [{id:'',name:'All products'},...used].map(c=>`<button class="chip" data-c="${esc(c.id)}" aria-pressed="${S.cat===c.id}">${esc(c.name)}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ S.cat=b.dataset.c; chips(); grid(); });
+}
+function grid(){
+  const q = S.q.toLowerCase();
+  const list = S.products.filter(p=>(!S.cat||p.category_id===S.cat) && (!q || [p.name,p.brand,p.description].join(' ').toLowerCase().includes(q)));
+  if(!S.products.length){ $('#grid').innerHTML = `<div class="empty"><img src="../logo.png" alt=""><p>Our shop is being stocked right now. Call <a href="tel:+35796857595">+357 96 857595</a> to order in the meantime.</p></div>`; return; }
+  if(!list.length){ $('#grid').innerHTML = `<p class="empty">No products match your search.</p>`; return; }
+  $('#grid').innerHTML = list.map(p=>{
+    const sale = p.compare_at_price && Number(p.compare_at_price) > Number(p.price);
+    return `<button class="card" data-id="${esc(p.id)}">
+      <div class="ph">${p.images&&p.images[0]?`<img src="${esc(p.images[0])}" alt="${esc(p.name)}" loading="lazy">`:'<div class="none"><img src="../logo.png" alt=""></div>'}</div>
+      ${p.stock<=0?'<span class="tag">Sold out</span>':sale?'<span class="tag sale">Sale</span>':''}
+      <div class="b">${p.brand?`<span class="brand">${esc(p.brand)}</span>`:''}<span class="n">${esc(p.name)}</span>
+      <div class="price"><b>${eur(p.price)}</b>${sale?`<s>${eur(p.compare_at_price)}</s>`:''}</div></div></button>`; }).join('');
+  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>detail(prod(c.dataset.id)));
+}
+
+function openD(html){ $('#drawer').innerHTML = html; $('#dw').classList.add('open'); document.body.style.overflow='hidden'; const x=$('#drawer .x'); if(x){ x.onclick=closeD; x.focus(); } }
+function closeD(){ $('#dw').classList.remove('open'); document.body.style.overflow=''; }
+$('#scrim').onclick = closeD; addEventListener('keydown',e=>{ if(e.key==='Escape') closeD(); });
+
+function detail(p){
+  let qty = 1, img = 0; const imgs = p.images||[];
+  const sale = p.compare_at_price && Number(p.compare_at_price) > Number(p.price);
+  const inCart = () => (cart.find(l=>l.id===p.id)||{qty:0}).qty;
+  const draw = () => openD(`
+    <div class="dh"><h2 id="dtitle">${esc(p.brand||'Product')}</h2><button class="x" aria-label="Close">×</button></div>
+    <div class="db">
+      <div class="gal">${imgs.length?`<img class="main" src="${esc(imgs[img])}" alt="${esc(p.name)}">`:'<div class="main" style="display:grid;place-items:center"><img src="../logo.png" alt="" style="width:30%;opacity:.5"></div>'}
+      ${imgs.length>1?`<div class="thumbs">${imgs.map((u,i)=>`<button data-i="${i}" ${i===img?'aria-current="true"':''} aria-label="Photo ${i+1}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>`:''}</div>
+      <h3 style="font-size:24px;line-height:1.2">${esc(p.name)}</h3>
+      <div class="price"><b>${eur(p.price)}</b>${sale?`<s>${eur(p.compare_at_price)}</s>`:''}<span style="color:var(--steel);font-size:13px">incl. VAT</span></div>
+      <p class="stock ${p.stock<=0?'out':p.stock<=p.low_stock_at?'low':''}">${p.stock<=0?'Sold out for now':p.stock<=p.low_stock_at?`Only ${p.stock} left`:'In stock'}</p>
+      ${p.description?`<p class="desc">${esc(p.description)}</p>`:''}
+    </div>
+    <div class="df" style="display:flex;gap:12px;align-items:center">
+      <div class="qty"><button id="mn" aria-label="Fewer">−</button><span id="qv">${qty}</span><button id="pl" aria-label="More">+</button></div>
+      <button class="btn" id="add" style="flex:1" ${p.stock<=0?'disabled':''}>${p.stock<=0?'Sold out':'Add to cart'}</button>
+    </div>`);
+  draw();
+  const bind = () => {
+    document.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{ img=+b.dataset.i; draw(); bind(); });
+    const max = Math.max(0, p.stock - inCart());
+    $('#mn').onclick=()=>{ qty=Math.max(1,qty-1); $('#qv').textContent=qty; };
+    $('#pl').onclick=()=>{ qty=Math.min(Math.max(1,max),qty+1); $('#qv').textContent=qty; };
+    $('#add').onclick=()=>{ if(max<=0){ $('#add').textContent='All in your cart already'; return; } const l=cart.find(x=>x.id===p.id); if(l) l.qty+=Math.min(qty,max); else cart.push({id:p.id,qty:Math.min(qty,max)}); saveCart(); cartView(); };
+  };
+  bind();
+}
+
+function totals(delivery){
+  const sub = cart.reduce((s,l)=>s+prod(l.id).price*l.qty,0);
+  const ship = delivery==='pickup' ? 0 : (sub >= Number(S.settings.free_shipping_over||Infinity) ? 0 : Number(S.settings.shipping_flat||0));
+  return {sub, ship, total: sub+ship};
+}
+function cartView(){
+  if(!cart.length) return openD(`<div class="dh"><h2 id="dtitle">Your cart</h2><button class="x" aria-label="Close">×</button></div><div class="db"><p class="empty" style="padding:40px 0">Your cart is empty.</p></div><div class="df"><button class="btn w ghost" id="keep">Keep shopping</button></div>`), $('#keep').onclick=closeD;
+  const t = totals('shipping');
+  openD(`<div class="dh"><h2 id="dtitle">Your cart</h2><button class="x" aria-label="Close">×</button></div>
+    <div class="db">${cart.map(l=>{ const p=prod(l.id); return `<div class="line">${p.images&&p.images[0]?`<img src="${esc(p.images[0])}" alt="">`:'<span class="ph0"></span>'}
+      <div><div>${esc(p.name)}</div><div class="qty" style="margin-top:8px"><button data-m="${esc(p.id)}" aria-label="Fewer">−</button><span>${l.qty}</span><button data-p="${esc(p.id)}" aria-label="More">+</button></div><button class="rm" data-r="${esc(p.id)}">Remove</button></div>
+      <b>${eur(p.price*l.qty)}</b></div>`; }).join('')}
+      <div class="sum"><span>Subtotal</span><span>${eur(t.sub)}</span><span style="color:var(--steel)">Delivery</span><span style="color:var(--steel)">${t.ship?eur(t.ship):'Free'}${S.settings.pickup_enabled!==false?' · or free pickup':''}</span></div>
+      ${S.settings.free_shipping_over && t.sub < S.settings.free_shipping_over ? `<p class="note">Add ${eur(S.settings.free_shipping_over - t.sub)} more for free delivery.</p>`:''}
+    </div>
+    <div class="df"><button class="btn w" id="go">Checkout · ${eur(t.sub)}</button></div>`);
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ const l=cart.find(x=>x.id===b.dataset.m); l.qty--; if(l.qty<1) cart=cart.filter(x=>x!==l); saveCart(); cartView(); });
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ const l=cart.find(x=>x.id===b.dataset.p); if(l.qty<prod(l.id).stock) l.qty++; saveCart(); cartView(); });
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ cart=cart.filter(x=>x.id!==b.dataset.r); saveCart(); cartView(); });
+  $('#go').onclick = checkout;
+}
+function checkout(){
+  const pickupOk = S.settings.pickup_enabled !== false;
+  openD(`<div class="dh"><h2 id="dtitle">Checkout</h2><button class="x" aria-label="Close">×</button></div>
+    <form class="db" id="co" novalidate>
+      <div class="f"><label for="cn">Full name</label><input id="cn" autocomplete="name" required></div>
+      <div class="row2"><div class="f"><label for="ce">Email</label><input id="ce" type="email" autocomplete="email" required></div><div class="f"><label for="cp">Phone</label><input id="cp" type="tel" autocomplete="tel" required></div></div>
+      <p style="margin:6px 0 10px">How do you want it?</p>
+      ${pickupOk?`<label class="opt"><input type="radio" name="dl" value="pickup" checked><span>Pickup at the studio · Free<small>Mykonou 34, Tseri. We'll message you when it's ready.</small></span></label>`:''}
+      <label class="opt"><input type="radio" name="dl" value="shipping" ${pickupOk?'':'checked'}><span>Delivery in Cyprus · ${eur(S.settings.shipping_flat||0)}<small>${S.settings.free_shipping_over?`Free over ${eur(S.settings.free_shipping_over)}`:''}</small></span></label>
+      <div id="addr" hidden>
+        <div class="f"><label for="ca">Street and number</label><input id="ca" autocomplete="street-address"></div>
+        <div class="row2"><div class="f"><label for="cc">City</label><input id="cc" autocomplete="address-level2"></div><div class="f"><label for="cz">Postcode</label><input id="cz" autocomplete="postal-code"></div></div>
+      </div>
+      <div class="f"><label for="cd">Discount code (optional)</label><input id="cd" autocomplete="off" style="text-transform:uppercase"></div>
+      <div class="f"><label for="cnote">Notes (optional)</label><textarea id="cnote" rows="2"></textarea></div>
+      <div class="sum" id="ts"></div>
+      <p class="note">Payment: pay by card or cash when you pick up, or by bank transfer for delivery. We'll call or message you to confirm your order. Online card payment is coming soon.</p>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+    <div class="df"><button class="btn w" id="place">Place order</button></div>`);
+  const dl = () => (document.querySelector('input[name=dl]:checked')||{}).value;
+  const sum = () => { const t=totals(dl()); $('#addr').hidden = dl()!=='shipping'; $('#ts').innerHTML=`<span>Subtotal</span><span>${eur(t.sub)}</span><span>Delivery</span><span>${t.ship?eur(t.ship):'Free'}</span><span class="t">Total</span><span class="t">${eur(t.total)}</span><span style="color:var(--steel);font-size:13px">Includes VAT. Discount codes are applied when you place the order.</span><span></span>`; };
+  document.querySelectorAll('input[name=dl]').forEach(r=>r.onchange=sum); sum();
+  $('#place').onclick = async ()=>{
+    const v = id => $(id).value.trim();
+    if(!v('#cn') || !/^\S+@\S+\.\S+$/.test(v('#ce')) || !v('#cp')) return $('#err').textContent='Please fill in your name, email and phone.';
+    if(dl()==='shipping' && (!v('#ca') || !v('#cc'))) return $('#err').textContent='Please add your delivery address.';
+    $('#place').disabled = true; $('#place').textContent='Placing your order…'; $('#err').textContent='';
+    const {data,error} = await sb.rpc('place_order',{p_customer:{name:v('#cn'),email:v('#ce'),phone:v('#cp'),address:v('#ca'),city:v('#cc'),postcode:v('#cz'),notes:v('#cnote')},p_items:cart.map(l=>({id:l.id,qty:l.qty})),p_delivery:dl(),p_discount:v('#cd')||null});
+    if(error){ $('#place').disabled=false; $('#place').textContent='Place order'; $('#err').textContent = (error.message||'Something went wrong.').replace(/^.*?: /,''); return; }
+    cart=[]; saveCart(); await load().catch(()=>{}); grid();
+    openD(`<div class="dh"><h2 id="dtitle">Order placed</h2><button class="x" aria-label="Close">×</button></div>
+      <div class="db done"><img src="../logo.png" alt=""><h3 style="font-size:26px">Thank you!</h3><p style="margin:10px 0 18px;color:#c3cad0">Your order <b>#${esc(data.number)}</b> is in. Total <b>${eur(data.total)}</b>${Number(data.discount)?` (you saved ${eur(data.discount)})`:''}.</p><p style="color:#c3cad0">We'll contact you shortly to confirm payment and ${dl()==='pickup'?'pickup':'delivery'}. Questions? Call <a href="tel:+35796857595">+357 96 857595</a>.</p></div>
+      <div class="df"><button class="btn w ghost" id="keep">Keep shopping</button></div>`);
+    $('#keep').onclick=closeD;
+  };
+}
+
+$('#cartbtn').onclick = cartView;
+$('#q').oninput = e => { S.q = e.target.value; grid(); };
+saveCart();
+load().then(()=>{ chips(); grid(); }).catch(()=>{ $('#grid').innerHTML = `<p class="empty">The shop couldn't load right now. Please refresh, or call <a href="tel:+35796857595">+357 96 857595</a>.</p>`; });
+}
+</script>
+</body>
+</html>
