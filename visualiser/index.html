@@ -156,6 +156,7 @@
           <button class="chip" id="reset">Start again</button>
           <button class="chip" id="newPhoto">New photo</button>
         </div>
+        <p class="fine" id="samMsg" style="color:#cfe9ef;margin-bottom:8px"></p>
         <div class="range"><span>How far it spreads</span><input type="range" id="tol" min="8" max="60" value="26" aria-label="How far the colour selection spreads"></div>
         <div class="range" style="margin-top:6px"><span>Brush size</span><input type="range" id="brush" min="6" max="90" value="28" aria-label="Brush size"></div>
         <div class="row" style="margin-top:8px"><button class="chip" id="compare" aria-pressed="false">Show original</button><span></span></div>
@@ -525,12 +526,12 @@ $('#file').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const img=new
   cph.width=Math.round(img.width*k); cph.height=Math.round(img.height*k); ctx.drawImage(img,0,0,cph.width,cph.height); orig=ctx.getImageData(0,0,cph.width,cph.height);
   const n=cph.width*cph.height; mask=new Float32Array(n); labL=new Float32Array(n); labA=new Float32Array(n); labB=new Float32Array(n);
   const d=orig.data; for(let i=0;i<n;i++){ const [L,a,b]=rgb2lab(d[i*4],d[i*4+1],d[i*4+2]); labL[i]=L; labA[i]=a; labB[i]=b; }
-  history=[]; $('#drop').hidden=true; cph.hidden=false; render(); URL.revokeObjectURL(img.src); }; img.src=URL.createObjectURL(f); };
+  history=[]; $('#drop').hidden=true; cph.hidden=false; render(); samPrepare(); URL.revokeObjectURL(img.src); }; img.src=URL.createObjectURL(f); };
 function pt(e){ const r=cph.getBoundingClientRect(); return [Math.floor((e.clientX-r.left)/r.width*cph.width), Math.floor((e.clientY-r.top)/r.height*cph.height)]; }
-function flood(x,y){ const w=cph.width,h=cph.height, tol=+$('#tol').value; const s=y*w+x; const sL=labL[s],sa=labA[s],sb=labB[s];
+function flood(x,y,limit){ const w=cph.width,h=cph.height, tol=+$('#tol').value; const s=y*w+x; const sL=labL[s],sa=labA[s],sb=labB[s];
   // spread only across smooth paint: close to the tapped colour AND no hard edge between neighbours
   const seen=new Uint8Array(w*h); const stack=[s]; seen[s]=1; const add=[]; const step=Math.max(2.5,tol*0.4);
-  const ok=(i,j)=>{ const dL=(labL[i]-sL)*0.45, da=(labA[i]-sa)*1.5, db=(labB[i]-sb)*1.5; if(Math.sqrt(dL*dL+da*da+db*db)>=tol) return false;
+  const ok=(i,j)=>{ if(limit&&!limit[i]) return false; const dL=(labL[i]-sL)*0.45, da=(labA[i]-sa)*1.5, db=(labB[i]-sb)*1.5; if(Math.sqrt(dL*dL+da*da+db*db)>=tol) return false;
     const eL=labL[i]-labL[j], ea=labA[i]-labA[j], eb=labB[i]-labB[j]; return Math.sqrt(eL*eL*0.5+ea*ea+eb*eb)<step; };
   while(stack.length){ const i=stack.pop(); add.push(i); const px=i%w, py=(i/w)|0;
     if(px>0&&!seen[i-1]&&ok(i-1,i)){seen[i-1]=1;stack.push(i-1);} if(px<w-1&&!seen[i+1]&&ok(i+1,i)){seen[i+1]=1;stack.push(i+1);}
@@ -541,8 +542,48 @@ function flood(x,y){ const w=cph.width,h=cph.height, tol=+$('#tol').value; const
 function brush(x,y,val){ const r=+$('#brush').value*(cph.width/cph.getBoundingClientRect().width), w=cph.width,h=cph.height;
   for(let yy=Math.max(0,y-r|0);yy<Math.min(h,y+r);yy++)for(let xx=Math.max(0,x-r|0);xx<Math.min(w,x+r);xx++){ const d=Math.hypot(xx-x,yy-y); if(d<r){ const i=yy*w+xx; const soft=Math.min(1,(r-d)/(r*0.35)); mask[i]=val?Math.max(mask[i],soft):Math.min(mask[i],1-soft); } } }
 let drawing=false;
-cph.addEventListener('pointerdown',e=>{ if(!orig) return; history.push(mask.slice()); if(history.length>20) history.shift(); const [x,y]=pt(e);
-  if(tool==='fill'){ flood(x,y); render(); } else { drawing=true; cph.setPointerCapture(e.pointerId); brush(x,y,tool==='add'); render(); } });
+/* smart selection: an in-browser AI model finds the outline of the car, so a tap never spills onto the background */
+let SAM=null, samEmb=null, samInputs=null, samPromise=null, samToken=0;
+const samStatus=t=>{ $('#samMsg').textContent=t; };
+async function samLoad(){ if(SAM) return SAM;
+  const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2');
+  let model; try{ model=await T.SamModel.from_pretrained('Xenova/slimsam-77-uniform', navigator.gpu?{device:'webgpu',dtype:'fp32'}:{dtype:'q8'}); }
+  catch{ model=await T.SamModel.from_pretrained('Xenova/slimsam-77-uniform',{dtype:'q8'}); }
+  const proc=await T.AutoProcessor.from_pretrained('Xenova/slimsam-77-uniform'); SAM={T,model,proc}; return SAM; }
+function samPrepare(){
+  const token=++samToken; samEmb=null; samInputs=null;
+  samStatus('Finding the car in your photo… about 20 seconds the first time.');
+  samPromise=(async()=>{ try{
+      const {T,model,proc}=await samLoad();
+      const c=document.createElement('canvas'); c.width=cph.width; c.height=cph.height; c.getContext('2d').putImageData(orig,0,0);
+      const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92)); const img=await T.RawImage.fromBlob(blob);
+      const inputs=await proc(img); const emb=await model.get_image_embeddings(inputs);
+      if(token!==samToken) return; samInputs=inputs; samEmb=emb; samStatus('Ready. Tap the car’s paint.');
+    }catch(e){ if(token===samToken) samStatus('Smart selection isn’t available on this device, so taps select by colour. Use “Brush off” to clean up.'); } })();
+}
+async function samMask(x,y){
+  const {T,model,proc}=SAM; const rs=samInputs.reshaped_input_sizes[0];
+  const pts=new T.Tensor('float32',[x/cph.width*rs[1], y/cph.height*rs[0]],[1,1,1,2]);
+  const lab=new T.Tensor('int64',[1n],[1,1,1]);
+  const out=await model({...samEmb,input_points:pts,input_labels:lab});
+  const masks=await proc.post_process_masks(out.pred_masks,samInputs.original_sizes,samInputs.reshaped_input_sizes);
+  const m=masks[0].data, sc=out.iou_scores.data, n=cph.width*cph.height;
+  let best=0,bestArea=-1; const top=Math.max(...sc);
+  for(let k=0;k<3;k++){ let area=0; for(let i=k*n;i<(k+1)*n;i++) if(m[i]) area++; if(sc[k]>=top-0.12 && area>bestArea && area<n*0.8){ best=k; bestArea=area; } }
+  return m.subarray(best*n,(best+1)*n);
+}
+let busy=false;
+cph.addEventListener('pointerdown',async e=>{ if(!orig||busy) return; const [x,y]=pt(e);
+  if(tool==='fill'){ busy=true;
+    try{
+      if(samPromise && !samEmb){ samStatus('One moment, still finding your car… your tap will apply as soon as it’s ready.'); await samPromise; }
+      history.push(mask.slice()); if(history.length>20) history.shift();
+      let limit=null; if(samEmb){ try{ samStatus('Selecting…'); limit=await samMask(x,y); samStatus('Done. Tap any panel that didn’t change.'); }catch{ limit=null; } }
+      flood(x,y,limit); render();
+    } finally { busy=false; }
+    return; }
+  history.push(mask.slice()); if(history.length>20) history.shift();
+  drawing=true; cph.setPointerCapture(e.pointerId); brush(x,y,tool==='add'); render(); });
 cph.addEventListener('pointermove',e=>{ if(!drawing) return; const [x,y]=pt(e); brush(x,y,tool==='add'); render(); });
 cph.addEventListener('pointerup',()=>drawing=false);
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{ tool=b.dataset.tool; document.querySelectorAll('[data-tool]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
