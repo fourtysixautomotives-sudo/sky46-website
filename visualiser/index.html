@@ -149,8 +149,7 @@
       <div class="step" id="photoStep" hidden>
         <h2><b>1</b>YOUR PHOTO</h2>
         <div class="tools" id="photoTools" style="display:flex">
-          <button class="chip" data-tool="fill" aria-pressed="true">Tap a panel</button>
-          <button class="chip" data-tool="whole">Whole car</button>
+          <button class="chip" data-tool="fill" aria-pressed="true">Tap the paint</button>
           <button class="chip" data-tool="remove">Tap to remove</button>
           <button class="chip" data-tool="add">Brush on</button>
           <button class="chip" data-tool="erase">Brush off</button>
@@ -162,7 +161,7 @@
         <div class="range"><span>How far it spreads</span><input type="range" id="tol" min="8" max="60" value="26" aria-label="How far the colour selection spreads"></div>
         <div class="range" style="margin-top:6px"><span>Brush size</span><input type="range" id="brush" min="6" max="90" value="28" aria-label="Brush size"></div>
         <div class="row" style="margin-top:8px"><button class="chip" id="compare" aria-pressed="false">Show original</button><span></span></div>
-        <p class="fine">Tap each painted panel: bonnet, wings, doors, bumpers, roof. Or press “Whole car”, then use “Tap to remove” on wheels, windows or lights.</p>
+        <p class="fine">Tap the car’s paint once. If a panel didn’t change, tap it too. If wheels or trim changed by mistake, use “Brush off” over them.</p>
       </div>
 
       <div class="step">
@@ -530,15 +529,23 @@ $('#file').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const img=new
   const d=orig.data; for(let i=0;i<n;i++){ const [L,a,b]=rgb2lab(d[i*4],d[i*4+1],d[i*4+2]); labL[i]=L; labA[i]=a; labB[i]=b; }
   history=[]; $('#drop').hidden=true; cph.hidden=false; render(); samPrepare(); URL.revokeObjectURL(img.src); }; img.src=URL.createObjectURL(f); };
 function pt(e){ const r=cph.getBoundingClientRect(); return [Math.floor((e.clientX-r.left)/r.width*cph.width), Math.floor((e.clientY-r.top)/r.height*cph.height)]; }
-function flood(x,y,limit){ const w=cph.width,h=cph.height, tol=+$('#tol').value; const s=y*w+x; const sL=labL[s],sa=labA[s],sb=labB[s];
+function flood(x,y,limit){ const w=cph.width,h=cph.height, tol=+$('#tol').value*(limit?1.35:1); const s=y*w+x; const sL=labL[s],sa=labA[s],sb=labB[s];
   // spread only across smooth paint: close to the tapped colour AND no hard edge between neighbours
-  const seen=new Uint8Array(w*h); const stack=[s]; seen[s]=1; const add=[]; const step=Math.max(2.5,tol*0.4);
+  const seen=new Uint8Array(w*h); const stack=[s]; seen[s]=1; const add=[]; const step=Math.max(2.5,tol*(limit?0.55:0.4));
   const ok=(i,j)=>{ if(limit&&!limit[i]) return false; const dL=(labL[i]-sL)*0.45, da=(labA[i]-sa)*1.5, db=(labB[i]-sb)*1.5; if(Math.sqrt(dL*dL+da*da+db*db)>=tol) return false;
     const eL=labL[i]-labL[j], ea=labA[i]-labA[j], eb=labB[i]-labB[j]; return Math.sqrt(eL*eL*0.5+ea*ea+eb*eb)<step; };
   while(stack.length){ const i=stack.pop(); add.push(i); const px=i%w, py=(i/w)|0;
     if(px>0&&!seen[i-1]&&ok(i-1,i)){seen[i-1]=1;stack.push(i-1);} if(px<w-1&&!seen[i+1]&&ok(i+1,i)){seen[i+1]=1;stack.push(i+1);}
     if(py>0&&!seen[i-w]&&ok(i-w,i)){seen[i-w]=1;stack.push(i-w);} if(py<h-1&&!seen[i+w]&&ok(i+w,i)){seen[i+w]=1;stack.push(i+w);} }
   // fill tiny holes (badges of reflection) inside the selection
+  if(limit){ // close the blotches left by reflections: grow the selection then shrink it back, never past the car's outline
+    const sel=new Uint8Array(w*h); add.forEach(i=>sel[i]=1); const r=Math.max(3,Math.round(Math.max(w,h)/220));
+    const box=(src,grow)=>{ const tmp=new Uint8Array(w*h), out=new Uint8Array(w*h);
+      for(let y=0;y<h;y++){ let c=0; const row=y*w; for(let x=-r;x<w;x++){ if(x+r<w) c+=src[row+x+r]; if(x-r-1>=0) c-=src[row+x-r-1]; if(x>=0) tmp[row+x]=grow?(c>0?1:0):(c===Math.min(w,x+r+1)-Math.max(0,x-r)?1:0); } }
+      for(let x=0;x<w;x++){ let c=0; for(let y=-r;y<h;y++){ if(y+r<h) c+=tmp[(y+r)*w+x]; if(y-r-1>=0) c-=tmp[(y-r-1)*w+x]; if(y>=0) out[y*w+x]=grow?(c>0?1:0):(c===Math.min(h,y+r+1)-Math.max(0,y-r)?1:0); } }
+      return out; };
+    const closed=box(box(sel,true),false); for(let i=0;i<w*h;i++) if(closed[i]&&limit[i]) mask[i]=1;
+  }
   add.forEach(i=>mask[i]=1);
   for(let pass=0;pass<2;pass++) for(let yy=1;yy<h-1;yy++) for(let xx=1;xx<w-1;xx++){ const i=yy*w+xx; if(mask[i]>=1) continue; const n=(mask[i-1]>=1)+(mask[i+1]>=1)+(mask[i-w]>=1)+(mask[i+w]>=1); if(n>=3) mask[i]=1; } }
 function brush(x,y,val){ const r=+$('#brush').value*(cph.width/cph.getBoundingClientRect().width), w=cph.width,h=cph.height;
@@ -588,9 +595,8 @@ cph.addEventListener('pointerdown',async e=>{ if(!orig||busy) return; const [x,y
       let M=null; if(samEmb){ try{ samStatus('Selecting…'); M=await samMask(x,y); }catch{ M=null; } }
       const n=cph.width*cph.height;
       if(!M){ if(tool==='remove'){ const keep=mask.slice(); mask.fill(0); flood(x,y,null); for(let i=0;i<n;i++) mask[i]=mask[i]>0?0:keep[i]; } else flood(x,y,null); }
-      else if(tool==='fill'){ for(let i=0;i<n;i++) if(M.part[i]) mask[i]=1; samStatus('Panel added. Tap the next panel.'); }
-      else if(tool==='whole'){ flood(x,y,M.whole); for(let i=0;i<n;i++) if(M.whole[i] && !mask[i]){ /* fill gaps between panels inside the car */ } samStatus('Whole car selected. Use “Tap to remove” on wheels, windows or lights.'); }
-      else { for(let i=0;i<n;i++) if(M.part[i]) mask[i]=0; samStatus('Removed. Tap anything else to take out.'); }
+      else if(tool==='fill'){ flood(x,y,M.whole); samStatus('Done. Tap any panel that didn’t change, or use “Brush off” on wheels or trim.'); }
+      else { const keep=mask.slice(); mask.fill(0); flood(x,y,M.whole); for(let i=0;i<n;i++) mask[i]=mask[i]>0?0:keep[i]; samStatus('Removed.'); }
       if(M) softEdge();
       render();
     } finally { busy=false; }
