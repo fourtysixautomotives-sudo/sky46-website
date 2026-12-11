@@ -150,7 +150,6 @@
         <h2><b>1</b>YOUR PHOTO</h2>
         <div class="tools" id="photoTools" style="display:flex">
           <button class="chip" data-tool="fill" aria-pressed="true">Tap the paint</button>
-          <button class="chip" data-tool="remove">Tap to remove</button>
           <button class="chip" data-tool="add">Brush on</button>
           <button class="chip" data-tool="erase">Brush off</button>
           <button class="chip" id="undo">Undo</button>
@@ -523,11 +522,23 @@ function lab2rgb(L,a,b){ let y=(L+16)/116, x=a/500+y, z=y-b/200; const f=t=>{ co
   x=f(x)*0.95047; y=f(y); z=f(z)*1.08883;
   return [lin2srgb(x*3.2406+y*-1.5372+z*-0.4986), lin2srgb(x*-0.9689+y*1.8758+z*0.0415), lin2srgb(x*0.0557+y*-0.2040+z*1.0570)]; }
 function hex2lab(h){ const n=parseInt(h.slice(1),16); return rgb2lab(n>>16&255,n>>8&255,n&255); }
-$('#file').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const img=new Image(); img.onload=()=>{ const max=1600, k=Math.min(1,max/Math.max(img.width,img.height));
-  cph.width=Math.round(img.width*k); cph.height=Math.round(img.height*k); ctx.drawImage(img,0,0,cph.width,cph.height); orig=ctx.getImageData(0,0,cph.width,cph.height);
+$('#file').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  const fail=msg=>{ samStatus(msg); if(!orig){ $('#drop').hidden=false; cph.hidden=true; } };
+  if(/heic|heif/i.test(f.type)||/\.(heic|heif)$/i.test(f.name)){
+    return fail('This photo is in iPhone HEIC format, which browsers can’t open. On your iPhone go to Settings → Camera → Formats → Most Compatible, or send it as a screenshot, then try again.'); }
+  if(f.size>40e6) return fail('That photo is too big. Please choose one under 40 MB.');
+  samStatus('Loading your photo…');
+  let bmp; try{ bmp=await createImageBitmap(f,{imageOrientation:'from-image'}); }
+  catch{ try{ bmp=await new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=URL.createObjectURL(f); }); }
+    catch{ return fail('We couldn’t open that photo. Please try a JPG or PNG.'); } }
+  const W0=bmp.width, H0=bmp.height; if(W0<200||H0<200) return fail('That photo is too small. Please use a bigger one.');
+  const max=1600, k=Math.min(1,max/Math.max(W0,H0));
+  cph.width=Math.round(W0*k); cph.height=Math.round(H0*k); ctx.drawImage(bmp,0,0,cph.width,cph.height); if(bmp.close) bmp.close();
+  orig=ctx.getImageData(0,0,cph.width,cph.height);
   const n=cph.width*cph.height; mask=new Float32Array(n); labL=new Float32Array(n); labA=new Float32Array(n); labB=new Float32Array(n);
   const d=orig.data; for(let i=0;i<n;i++){ const [L,a,b]=rgb2lab(d[i*4],d[i*4+1],d[i*4+2]); labL[i]=L; labA[i]=a; labB[i]=b; }
-  history=[]; $('#drop').hidden=true; cph.hidden=false; render(); samPrepare(); URL.revokeObjectURL(img.src); }; img.src=URL.createObjectURL(f); };
+  history=[]; paintRef=null; showOrig=false; $('#compare').setAttribute('aria-pressed','false'); busy=false;
+  $('#drop').hidden=true; cph.hidden=false; render(); samPrepare(); };
 function pt(e){ const r=cph.getBoundingClientRect(); return [Math.floor((e.clientX-r.left)/r.width*cph.width), Math.floor((e.clientY-r.top)/r.height*cph.height)]; }
 function flood(x,y,limit){ const w=cph.width,h=cph.height, tol=+$('#tol').value*(limit?1.35:1); const s=y*w+x; const sL=labL[s],sa=labA[s],sb=labB[s];
   // spread only across smooth paint: close to the tapped colour AND no hard edge between neighbours
@@ -552,7 +563,7 @@ function brush(x,y,val){ const r=+$('#brush').value*(cph.width/cph.getBoundingCl
   for(let yy=Math.max(0,y-r|0);yy<Math.min(h,y+r);yy++)for(let xx=Math.max(0,x-r|0);xx<Math.min(w,x+r);xx++){ const d=Math.hypot(xx-x,yy-y); if(d<r){ const i=yy*w+xx; const soft=Math.min(1,(r-d)/(r*0.35)); mask[i]=val?Math.max(mask[i],soft):Math.min(mask[i],1-soft); } } }
 let drawing=false;
 /* smart selection: an in-browser AI model finds the outline of the car, so a tap never spills onto the background */
-let SAM=null, samEmb=null, samInputs=null, samPromise=null, samToken=0;
+let paintRef=null; let SAM=null, samEmb=null, samInputs=null, samPromise=null, samToken=0;
 const samStatus=t=>{ $('#samMsg').textContent=t; };
 async function samLoad(){ if(SAM) return SAM;
   const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2');
@@ -586,6 +597,13 @@ async function samMask(x,y){
   return { whole:m.subarray(wholeK*n,(wholeK+1)*n), part:m.subarray(partK*n,(partK+1)*n), small:m.subarray(smallK*n,(smallK+1)*n), smallArea:areas[smallK]/n };
 }
 let busy=false;
+/* the car's main paint colour: the most common colour inside the car's outline, ignoring very dark glass/tyres and blown highlights */
+function dominantPaint(whole){ const bins=new Map(), n=whole.length;
+  for(let i=0;i<n;i+=2){ if(!whole[i]) continue; const L=labL[i]; if(L>97) continue;
+    const k=((L/8)|0)+'|'+((labA[i]+128)/10|0)+'|'+((labB[i]+128)/10|0); const v=bins.get(k)||[0,0,0,0]; v[0]++; v[1]+=L; v[2]+=labA[i]; v[3]+=labB[i]; bins.set(k,v); }
+  // merge neighbouring lightness bins so a glossy panel's shading counts as one colour
+  let best=null,bestN=0; for(const [k,v] of bins){ const [l,a,b]=k.split('|').map(Number); let tot=0; for(let dl=-2;dl<=2;dl++){ const u=bins.get((l+dl)+'|'+a+'|'+b); if(u) tot+=u[0]; } if(tot>bestN){ bestN=tot; best=[v[1]/v[0],v[2]/v[0],v[3]/v[0]]; } }
+  return best||[50,0,0]; }
 function softEdge(){ const w=cph.width,h=cph.height, src=mask.slice();
   for(let y=1;y<h-1;y++) for(let x=1;x<w-1;x++){ const i=y*w+x; const s=src[i]+src[i-1]+src[i+1]+src[i-w]+src[i+w]; if(s>0&&s<5) mask[i]=Math.max(src[i]*0.6,s/5); } }
 cph.addEventListener('pointerdown',async e=>{ if(!orig||busy) return; const [x,y]=pt(e);
@@ -595,8 +613,14 @@ cph.addEventListener('pointerdown',async e=>{ if(!orig||busy) return; const [x,y
       history.push(mask.slice()); if(history.length>20) history.shift();
       let M=null; if(samEmb){ try{ samStatus('Selecting…'); M=await samMask(x,y); }catch{ M=null; } }
       const n=cph.width*cph.height;
-      if(!M){ if(tool==='remove'){ const keep=mask.slice(); mask.fill(0); flood(x,y,null); for(let i=0;i<n;i++) mask[i]=mask[i]>0?0:keep[i]; } else flood(x,y,null); }
-      else if(tool==='fill'){ flood(x,y,M.whole); samStatus('Done. Tap any panel that didn’t change, or use “Brush off” on wheels or trim.'); }
+      if(!M){ if(tool==='fill' && paintRef){ const i0=y*cph.width+x; const dL=(labL[i0]-paintRef[0])*0.45, da=(labA[i0]-paintRef[1])*1.5, db=(labB[i0]-paintRef[2])*1.5; if(Math.sqrt(dL*dL+da*da+db*db)>(+$('#tol').value)*1.5){ history.pop(); samStatus('That doesn’t look like the same paint. Tap the painted bodywork.'); return; } } if(!paintRef&&tool==='fill'){ const i0=y*cph.width+x; paintRef=[labL[i0],labA[i0],labB[i0]]; }
+        if(tool==='remove'){ const keep=mask.slice(); mask.fill(0); flood(x,y,null); for(let i=0;i<n;i++) mask[i]=mask[i]>0?0:keep[i]; } else flood(x,y,null); }
+      else if(tool==='fill'){
+        const i0=y*cph.width+x; if(!M.whole[i0]){ history.pop(); samStatus('That’s not on the car. Tap the car’s painted bodywork.'); return; }
+        if(!paintRef) paintRef=dominantPaint(M.whole);
+        const dL=(labL[i0]-paintRef[0])*0.45, da=(labA[i0]-paintRef[1])*1.5, db=(labB[i0]-paintRef[2])*1.5;
+        if(Math.sqrt(dL*dL+da*da+db*db) > (+$('#tol').value)*1.5){ history.pop(); samStatus('That looks like a window, light, wheel or trim. Tap the painted bodywork instead.'); return; }
+        flood(x,y,M.whole); samStatus('Done. Tap any panel that didn’t change. If the wheels or grille changed too, use “Brush off” over them.'); }
       else { const P=(M.part!==M.whole)?M.part:M.small; for(let i=0;i<n;i++) if(P[i]) mask[i]=0; samStatus('Removed. Tap again on anything else to take out, or use “Brush off”.'); }
       if(M) softEdge();
       render();
