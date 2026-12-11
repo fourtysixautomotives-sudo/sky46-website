@@ -149,7 +149,9 @@
       <div class="step" id="photoStep" hidden>
         <h2><b>1</b>YOUR PHOTO</h2>
         <div class="tools" id="photoTools" style="display:flex">
-          <button class="chip" data-tool="fill" aria-pressed="true">Tap paint</button>
+          <button class="chip" data-tool="fill" aria-pressed="true">Tap a panel</button>
+          <button class="chip" data-tool="whole">Whole car</button>
+          <button class="chip" data-tool="remove">Tap to remove</button>
           <button class="chip" data-tool="add">Brush on</button>
           <button class="chip" data-tool="erase">Brush off</button>
           <button class="chip" id="undo">Undo</button>
@@ -160,7 +162,7 @@
         <div class="range"><span>How far it spreads</span><input type="range" id="tol" min="8" max="60" value="26" aria-label="How far the colour selection spreads"></div>
         <div class="range" style="margin-top:6px"><span>Brush size</span><input type="range" id="brush" min="6" max="90" value="28" aria-label="Brush size"></div>
         <div class="row" style="margin-top:8px"><button class="chip" id="compare" aria-pressed="false">Show original</button><span></span></div>
-        <p class="fine">Tap the car's paint in a few places. Use “Brush off” on windows, lights or tyres if they get picked up.</p>
+        <p class="fine">Tap each painted panel: bonnet, wings, doors, bumpers, roof. Or press “Whole car”, then use “Tap to remove” on wheels, windows or lights.</p>
       </div>
 
       <div class="step">
@@ -568,18 +570,29 @@ async function samMask(x,y){
   const out=await model({...samEmb,input_points:pts,input_labels:lab});
   const masks=await proc.post_process_masks(out.pred_masks,samInputs.original_sizes,samInputs.reshaped_input_sizes);
   const m=masks[0].data, sc=out.iou_scores.data, n=cph.width*cph.height;
-  let best=0,bestArea=-1; const top=Math.max(...sc);
-  for(let k=0;k<3;k++){ let area=0; for(let i=k*n;i<(k+1)*n;i++) if(m[i]) area++; if(sc[k]>=top-0.12 && area>bestArea && area<n*0.8){ best=k; bestArea=area; } }
-  return m.subarray(best*n,(best+1)*n);
+  const areas=[0,1,2].map(k=>{ let a=0; for(let i=k*n;i<(k+1)*n;i++) if(m[i]) a++; return a; });
+  const ok=[0,1,2].filter(k=>areas[k]>n*0.002 && areas[k]<n*0.85);
+  const byArea=[...(ok.length?ok:[0,1,2])].sort((a,b)=>areas[b]-areas[a]);
+  const wholeK=byArea[0];
+  const parts=byArea.filter(k=>areas[k]<areas[wholeK]*0.6); const partK=parts.length?parts.sort((a,b)=>sc[b]-sc[a])[0]:wholeK;
+  return { whole:m.subarray(wholeK*n,(wholeK+1)*n), part:m.subarray(partK*n,(partK+1)*n) };
 }
 let busy=false;
+function softEdge(){ const w=cph.width,h=cph.height, src=mask.slice();
+  for(let y=1;y<h-1;y++) for(let x=1;x<w-1;x++){ const i=y*w+x; const s=src[i]+src[i-1]+src[i+1]+src[i-w]+src[i+w]; if(s>0&&s<5) mask[i]=Math.max(src[i]*0.6,s/5); } }
 cph.addEventListener('pointerdown',async e=>{ if(!orig||busy) return; const [x,y]=pt(e);
-  if(tool==='fill'){ busy=true;
+  if(tool==='fill'||tool==='whole'||tool==='remove'){ busy=true;
     try{
       if(samPromise && !samEmb){ samStatus('One moment, still finding your car… your tap will apply as soon as it’s ready.'); await samPromise; }
       history.push(mask.slice()); if(history.length>20) history.shift();
-      let limit=null; if(samEmb){ try{ samStatus('Selecting…'); limit=await samMask(x,y); samStatus('Done. Tap any panel that didn’t change.'); }catch{ limit=null; } }
-      flood(x,y,limit); render();
+      let M=null; if(samEmb){ try{ samStatus('Selecting…'); M=await samMask(x,y); }catch{ M=null; } }
+      const n=cph.width*cph.height;
+      if(!M){ if(tool==='remove'){ const keep=mask.slice(); mask.fill(0); flood(x,y,null); for(let i=0;i<n;i++) mask[i]=mask[i]>0?0:keep[i]; } else flood(x,y,null); }
+      else if(tool==='fill'){ for(let i=0;i<n;i++) if(M.part[i]) mask[i]=1; samStatus('Panel added. Tap the next panel.'); }
+      else if(tool==='whole'){ flood(x,y,M.whole); for(let i=0;i<n;i++) if(M.whole[i] && !mask[i]){ /* fill gaps between panels inside the car */ } samStatus('Whole car selected. Use “Tap to remove” on wheels, windows or lights.'); }
+      else { for(let i=0;i<n;i++) if(M.part[i]) mask[i]=0; samStatus('Removed. Tap anything else to take out.'); }
+      if(M) softEdge();
+      render();
     } finally { busy=false; }
     return; }
   history.push(mask.slice()); if(history.length>20) history.shift();
