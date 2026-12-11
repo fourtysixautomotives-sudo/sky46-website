@@ -567,12 +567,12 @@ let paintRef=null; let SAM=null, samEmb=null, samInputs=null, samPromise=null, s
 const samStatus=t=>{ $('#samMsg').textContent=t; };
 async function samLoad(){ if(SAM) return SAM;
   const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2');
-  let model; try{ model=await T.SamModel.from_pretrained('Xenova/slimsam-77-uniform', navigator.gpu?{device:'webgpu',dtype:'fp32'}:{dtype:'q8'}); }
-  catch{ model=await T.SamModel.from_pretrained('Xenova/slimsam-77-uniform',{dtype:'q8'}); }
+  // the graphics-card (WebGPU) build of this model returns misplaced outlines, so always use the standard processor
+  const model=await T.SamModel.from_pretrained('Xenova/slimsam-77-uniform',{dtype:'q8'});
   const proc=await T.AutoProcessor.from_pretrained('Xenova/slimsam-77-uniform'); SAM={T,model,proc}; return SAM; }
 function samPrepare(){
   const token=++samToken; samEmb=null; samInputs=null;
-  samStatus('Finding the car in your photo… about 20 seconds the first time.');
+  samStatus('Finding the car in your photo… this takes about 30 seconds. You can pick your wrap colour meanwhile.');
   samPromise=(async()=>{ try{
       const {T,model,proc}=await samLoad();
       const c=document.createElement('canvas'); c.width=cph.width; c.height=cph.height; c.getContext('2d').putImageData(orig,0,0);
@@ -592,7 +592,7 @@ async function samMask(x,y){ /* returns null when the tap is on the background *
   const W=cph.width, H=cph.height, ti=y*W+x; const info=[0,1,2].map(k=>{ const o=k*n; let a=0,t=0,bm=0,l=0,r=0;
     for(let i=0;i<n;i++) if(m[o+i]){ a++; const px=i%W, py=(i/W)|0; if(py===0)t=1; if(py===H-1)bm=1; if(px===0)l=1; if(px===W-1)r=1; }
     return {k,a,edges:t+bm+l+r,has:!!m[o+ti]}; });
-  const areas=info.map(i=>i.a); window.__sam=(window.__sam||[]).concat([{x,y,W,H,sc:Array.from(sc).map(v=>+v.toFixed(2)),info:info.map(i=>({a:+(i.a/n*100).toFixed(1),e:i.edges,h:i.has}))}]);
+  const areas=info.map(i=>i.a);
   const good=info.filter(i=>i.has && i.a>n*0.002 && i.a<n*0.65 && i.edges<3);
   if(!good.length) return null;
   const byArea=good.sort((p,q)=>q.a-p.a).map(i=>i.k);
