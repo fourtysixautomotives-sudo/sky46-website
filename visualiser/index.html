@@ -507,7 +507,7 @@ function setBody(type){
   const D=SHAPES[type]; controls.target.set(0,Math.max(.55,lerpPts(D.roof,.5)*0.45),0);
 }
 setBody('sedan');
-function resize(){ const r=canvas.parentElement.getBoundingClientRect(); renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); const a=r.width/r.height; camera.fov = a<1.25 ? Math.min(72, 2*Math.atan(Math.tan(0.30)/a)*180/Math.PI) : 32; camera.updateProjectionMatrix(); }
+function resize(){ const r=canvas.parentElement.getBoundingClientRect(); renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); const a=r.width/r.height; camera.fov = a<1.25 ? Math.min(72, 2*Math.atan(Math.tan(0.40)/a)*180/Math.PI) : 32; camera.updateProjectionMatrix(); }
 new ResizeObserver(resize).observe(canvas.parentElement); resize();
 let visible=true; new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(canvas);
 function tick(){ requestAnimationFrame(tick); if(!visible||S.mode!=='3d'||realOn) return; controls.update(); renderer.render(scene,camera); }
@@ -591,25 +591,26 @@ function findCar(){ const token=++detToken; carBox=null;
       carBox={x0:Math.max(0,(b.xmin-padX)/k), y0:Math.max(0,(b.ymin-padY)/k), x1:Math.min(cph.width,(b.xmax+padX)/k), y1:Math.min(cph.height,(b.ymax+padY)/k)}; res(carBox); };
     detWorker.postMessage({data:data.buffer,w,h},[data.buffer]);
   }catch(e){ res(null); } }); }
-let paintRef=null; let SAM=null, samEmb=null, samInputs=null, samPromise=null, samToken=0;
+let paintRef=null; let SAM=null, samEmb=null, samInputs=null, samPromise=null, samToken=0, samFailed=false;
 const samStatus=t=>{ $('#samMsg').textContent=t; };
-async function samLoad(){ if(SAM) return SAM;
+async function samLoad(){ if(SAM) return SAM; if(/nosam/.test(location.search)) throw new Error('test: outline model off');
   const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2');
   // the graphics-card (WebGPU) build of this model returns misplaced outlines, so always use the standard processor
-  const model=await T.SamModel.from_pretrained('Xenova/slimsam-77-uniform',{dtype:'q8'});
+  let model; try{ model=await T.SamModel.from_pretrained('Xenova/slimsam-77-uniform',{dtype:'q8',device:'wasm'}); }
+  catch(e1){ window.__samErr=String(e1); model=await T.SamModel.from_pretrained('Xenova/slimsam-77-uniform',{dtype:'fp32',device:'wasm'}); }
   const proc=await T.AutoProcessor.from_pretrained('Xenova/slimsam-77-uniform'); SAM={T,model,proc}; return SAM; }
 function samPrepare(){
-  const token=++samToken; samEmb=null; samInputs=null;
+  const token=++samToken; samEmb=null; samInputs=null; samFailed=false;
   samStatus('Finding the car in your photo… this takes about 30 seconds. You can pick your wrap colour meanwhile.');
   samPromise=(async()=>{ try{
-      const carP=findCar();
+      await findCar(); // first find the car, then load the outline model (one at a time keeps phones from running out of memory)
+      if(token!==samToken) return;
       const {T,model,proc}=await samLoad();
       const c=document.createElement('canvas'); c.width=cph.width; c.height=cph.height; c.getContext('2d').putImageData(orig,0,0);
       const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92)); const img=await T.RawImage.fromBlob(blob);
       const inputs=await proc(img); const emb=await model.get_image_embeddings(inputs);
-      await carP;
       if(token!==samToken) return; samInputs=inputs; samEmb=emb; samStatus(carBox?'Ready. Tap the car’s paint.':'Ready. We couldn’t clearly find the car, so tap carefully on its paint.');
-    }catch(e){ if(token===samToken) samStatus('Smart selection isn’t available on this device, so taps select by colour. Use “Brush off” to clean up.'); } })();
+    }catch(e){ window.__samErr=String(e); if(token===samToken){ samFailed=true; samStatus(carBox?'Ready. Tap the car’s paint. If anything outside the car changes, use “Brush off” over it.':'We couldn’t outline the car on this phone. Tap the paint, or use “Brush on” to paint the car with your finger.'); } } })();
 }
 async function samMask(x,y){ /* returns null when the tap is on the background */
   const {T,model,proc}=SAM; const rs=samInputs.reshaped_input_sizes[0];
@@ -645,14 +646,19 @@ function softEdge(){ const w=cph.width,h=cph.height, src=mask.slice();
 cph.addEventListener('pointerdown',async e=>{ if(!orig||busy) return; const [x,y]=pt(e);
   if(tool==='fill'||tool==='whole'||tool==='remove'){ busy=true;
     try{
-      if(samPromise && !samEmb){ samStatus('One moment, still finding your car… your tap will apply as soon as it’s ready.'); await samPromise; }
+      if(samPromise && !samEmb && !samFailed){ samStatus('One moment, still finding your car… your tap will apply as soon as it’s ready.'); await samPromise; }
       if(carBox && (x<carBox.x0||x>carBox.x1||y<carBox.y0||y>carBox.y1)){ samStatus('That’s outside the car. Tap the car’s painted bodywork.'); return; }
       history.push(mask.slice()); if(history.length>20) history.shift();
       let M=null; if(samEmb){ try{ samStatus('Selecting…'); M=await samMask(x,y); }catch{ M=undefined; } }
       const n=cph.width*cph.height;
       if(samEmb && M===null && tool==='fill'){ history.pop(); samStatus('That looks like the background, not the car. Tap the car’s painted bodywork.'); return; }
       if(!M){ if(tool==='fill' && paintRef){ const i0=y*cph.width+x; const dL=(labL[i0]-paintRef[0])*0.45, da=(labA[i0]-paintRef[1])*1.5, db=(labB[i0]-paintRef[2])*1.5; if(Math.sqrt(dL*dL+da*da+db*db)>(+$('#tol').value)*1.5){ history.pop(); samStatus('That doesn’t look like the same paint. Tap the painted bodywork.'); return; } } if(!paintRef&&tool==='fill'){ const i0=y*cph.width+x; paintRef=[labL[i0],labA[i0],labB[i0]]; }
-        if(tool==='remove'){ const keep=mask.slice(); mask.fill(0); flood(x,y,null); for(let i=0;i<n;i++) mask[i]=mask[i]>0?0:keep[i]; } else flood(x,y,null); }
+        let lim=null; if(carBox){ lim=new Uint8Array(n); const W=cph.width; for(let yy=carBox.y0|0;yy<Math.min(cph.height,carBox.y1);yy++) for(let xx=carBox.x0|0;xx<Math.min(W,carBox.x1);xx++) lim[yy*W+xx]=1; }
+        if(tool==='remove'){ const keep=mask.slice(); mask.fill(0); flood(x,y,lim); for(let i=0;i<n;i++) mask[i]=mask[i]>0?0:keep[i]; }
+        else { const before=history[history.length-1]; flood(x,y,lim);
+          let added=0,t=0,b=0,l=0,r=0; const W=cph.width,H=cph.height; for(let i=0;i<n;i++) if(mask[i]>0&&!(before[i]>0)){ added++; const px=i%W,py=(i/W)|0; if(py===0)t=1; if(py===H-1)b=1; if(px===0)l=1; if(px===W-1)r=1; }
+          if(added>n*(carBox?0.6:0.4) || (!carBox && t+b+l+r>=2)){ mask=history.pop(); render(); samStatus('The car blends into the background in this photo, so a tap can’t separate it. Use “Brush on” and paint over the car with your finger, or try a photo with a plainer background.'); return; }
+          samStatus('Done. If anything outside the car changed, use “Brush off” over it.'); } }
       else if(tool==='fill'){
         const i0=y*cph.width+x; if(!M.whole[i0]){ history.pop(); samStatus('That’s not on the car. Tap the car’s painted bodywork.'); return; }
         if(!paintRef) paintRef=dominantPaint(M.whole);
