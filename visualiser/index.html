@@ -88,6 +88,13 @@
     .side{max-height:none;border-left:0;border-top:1px solid var(--line)}
     .foot{position:sticky;bottom:0;z-index:5}
   }
+  @media(max-width:640px){
+    .foot{padding:10px 14px;gap:6px}
+    .foot-note{display:none}
+    .sel{font-size:13px}
+    .btn{min-height:44px;padding:10px 12px}
+    .hint{right:150px;font-size:12px;line-height:1.3}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -173,7 +180,7 @@
     <div class="foot">
       <div class="sel" id="selText">Choose a colour to see it on the car.</div>
       <div class="cta"><a class="btn" id="book" href="https://wa.me/35796857595" target="_blank" rel="noopener">Book this wrap on WhatsApp</a><a class="btn ghost" href="tel:+35796857595">Call</a></div>
-      <p class="fine">Screen colours are close, not exact. Come and see the real sample at the studio before you decide.</p>
+      <p class="fine foot-note">Screen colours are close, not exact. Come and see the real sample at the studio before you decide.</p>
     </div>
   </aside>
 </section>
@@ -500,7 +507,7 @@ function setBody(type){
   const D=SHAPES[type]; controls.target.set(0,Math.max(.55,lerpPts(D.roof,.5)*0.45),0);
 }
 setBody('sedan');
-function resize(){ const r=canvas.parentElement.getBoundingClientRect(); renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); camera.fov = r.width<600?42:32; camera.updateProjectionMatrix(); }
+function resize(){ const r=canvas.parentElement.getBoundingClientRect(); renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); const a=r.width/r.height; camera.fov = a<1.25 ? Math.min(72, 2*Math.atan(Math.tan(0.30)/a)*180/Math.PI) : 32; camera.updateProjectionMatrix(); }
 new ResizeObserver(resize).observe(canvas.parentElement); resize();
 let visible=true; new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(canvas);
 function tick(){ requestAnimationFrame(tick); if(!visible||S.mode!=='3d'||realOn) return; controls.update(); renderer.render(scene,camera); }
