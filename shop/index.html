@@ -47,6 +47,7 @@
 
   .chips{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:26px}
   .chip{border:0;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line);padding:9px 16px;cursor:pointer;white-space:nowrap;min-height:40px}
+  .chip{flex:0 0 auto}.chips{max-width:100%;min-width:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{display:none}
   .chip[aria-pressed=true]{background:var(--grad);box-shadow:none;color:#fff}
   .tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
   .tools input{background:var(--panel);border:1px solid var(--line);padding:10px 14px;min-height:44px;width:min(320px,100%);font-size:16px}
@@ -112,7 +113,7 @@
   .done img{width:80px;margin:0 auto 18px}
   footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:30px;font-size:14px;color:var(--steel)}
   @media(max-width:900px){header nav{display:none}.hero{grid-template-columns:1fr}.mark span{display:none}}
-  @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .b{padding:12px}.price b{font-size:17px}.row2{grid-template-columns:1fr}}
+  @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .b{padding:12px}.price b{font-size:17px}.row2{grid-template-columns:1fr}.tools{gap:10px}.chips{margin-bottom:0;width:100%}.tools input{width:100%}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
