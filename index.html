@@ -194,6 +194,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
   @media (max-width:640px){.bk-l{display:none}.hd-r{gap:6px}.shop-m,.book{padding:7px 10px;font-size:13px;white-space:nowrap}.mark{font-size:19px;gap:7px}.mark img{width:28px;height:auto}}
 </style>
 <meta name="google-site-verification" content="zR6wKVcK-4zAjRq9iMgSL7qaD-byVSUjyY3SyKUUm0o" />
+<link rel="prefetch" href="https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/ferrari.glb" crossorigin="anonymous">
 <link rel="canonical" href="https://sky46detailcenter.com/">
 <meta property="og:url" content="https://sky46detailcenter.com/">
 <meta property="og:type" content="website">
@@ -406,7 +407,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 /* homepage wrap preview: load the live 3D car only when it scrolls into view */
 (()=>{ const f=document.getElementById('wdFrame'); if(!f) return; const now=document.getElementById('wdNow');
   const load=()=>{ if(!f.src) f.src=f.dataset.src; };
-  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ load(); io.disconnect(); } },{rootMargin:'300px'}); io.observe(f); } else load();
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ load(); io.disconnect(); } },{rootMargin:'1500px'}); io.observe(f); } else load();
   const btns=[...document.querySelectorAll('.wd-sw button')];
   addEventListener('message',e=>{ const d=e.data&&e.data.sky46wrap; if(!d||e.source!==f.contentWindow) return;
     now.textContent=`${d.brand} ${d.name}${d.code?' ('+d.code+')':''}`; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===d.code)); });
