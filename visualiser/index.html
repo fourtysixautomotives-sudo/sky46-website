@@ -581,18 +581,23 @@ function samPrepare(){
       if(token!==samToken) return; samInputs=inputs; samEmb=emb; samStatus('Ready. Tap the car’s paint.');
     }catch(e){ if(token===samToken) samStatus('Smart selection isn’t available on this device, so taps select by colour. Use “Brush off” to clean up.'); } })();
 }
-async function samMask(x,y){
+async function samMask(x,y){ /* returns null when the tap is on the background */
   const {T,model,proc}=SAM; const rs=samInputs.reshaped_input_sizes[0];
   const pts=new T.Tensor('float32',[x/cph.width*rs[1], y/cph.height*rs[0]],[1,1,1,2]);
   const lab=new T.Tensor('int64',[1n],[1,1,1]);
   const out=await model({...samEmb,input_points:pts,input_labels:lab});
   const masks=await proc.post_process_masks(out.pred_masks,samInputs.original_sizes,samInputs.reshaped_input_sizes);
   const m=masks[0].data, sc=out.iou_scores.data, n=cph.width*cph.height;
-  const areas=[0,1,2].map(k=>{ let a=0; for(let i=k*n;i<(k+1)*n;i++) if(m[i]) a++; return a; });
-  const ok=[0,1,2].filter(k=>areas[k]>n*0.002 && areas[k]<n*0.85);
-  const byArea=[...(ok.length?ok:[0,1,2])].sort((a,b)=>areas[b]-areas[a]);
+  // only outlines that contain the tap; skip ones that look like background (most of the photo, or touching 3+ edges)
+  const W=cph.width, H=cph.height, ti=y*W+x; const info=[0,1,2].map(k=>{ const o=k*n; let a=0,t=0,bm=0,l=0,r=0;
+    for(let i=0;i<n;i++) if(m[o+i]){ a++; const px=i%W, py=(i/W)|0; if(py===0)t=1; if(py===H-1)bm=1; if(px===0)l=1; if(px===W-1)r=1; }
+    return {k,a,edges:t+bm+l+r,has:!!m[o+ti]}; });
+  const areas=info.map(i=>i.a);
+  const good=info.filter(i=>i.has && i.a>n*0.002 && i.a<n*0.65 && i.edges<3);
+  if(!good.length) return null;
+  const byArea=good.sort((p,q)=>q.a-p.a).map(i=>i.k);
   const wholeK=byArea[0];
-  const parts=byArea.filter(k=>areas[k]<areas[wholeK]*0.6); const partK=parts.length?parts.sort((a,b)=>sc[b]-sc[a])[0]:wholeK;
+  const parts=byArea.filter(k=>areas[k]<areas[wholeK]*0.6); const partK=parts.length?parts.sort((p,q)=>sc[q]-sc[p])[0]:wholeK;
   const smallK=byArea[byArea.length-1];
   return { whole:m.subarray(wholeK*n,(wholeK+1)*n), part:m.subarray(partK*n,(partK+1)*n), small:m.subarray(smallK*n,(smallK+1)*n), smallArea:areas[smallK]/n };
 }
@@ -611,8 +616,9 @@ cph.addEventListener('pointerdown',async e=>{ if(!orig||busy) return; const [x,y
     try{
       if(samPromise && !samEmb){ samStatus('One moment, still finding your car… your tap will apply as soon as it’s ready.'); await samPromise; }
       history.push(mask.slice()); if(history.length>20) history.shift();
-      let M=null; if(samEmb){ try{ samStatus('Selecting…'); M=await samMask(x,y); }catch{ M=null; } }
+      let M=null; if(samEmb){ try{ samStatus('Selecting…'); M=await samMask(x,y); }catch{ M=undefined; } }
       const n=cph.width*cph.height;
+      if(samEmb && M===null && tool==='fill'){ history.pop(); samStatus('That looks like the background, not the car. Tap the car’s painted bodywork.'); return; }
       if(!M){ if(tool==='fill' && paintRef){ const i0=y*cph.width+x; const dL=(labL[i0]-paintRef[0])*0.45, da=(labA[i0]-paintRef[1])*1.5, db=(labB[i0]-paintRef[2])*1.5; if(Math.sqrt(dL*dL+da*da+db*db)>(+$('#tol').value)*1.5){ history.pop(); samStatus('That doesn’t look like the same paint. Tap the painted bodywork.'); return; } } if(!paintRef&&tool==='fill'){ const i0=y*cph.width+x; paintRef=[labL[i0],labA[i0],labB[i0]]; }
         if(tool==='remove'){ const keep=mask.slice(); mask.fill(0); flood(x,y,null); for(let i=0;i<n;i++) mask[i]=mask[i]>0?0:keep[i]; } else flood(x,y,null); }
       else if(tool==='fill'){
