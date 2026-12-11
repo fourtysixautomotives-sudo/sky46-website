@@ -563,6 +563,27 @@ function brush(x,y,val){ const r=+$('#brush').value*(cph.width/cph.getBoundingCl
   for(let yy=Math.max(0,y-r|0);yy<Math.min(h,y+r);yy++)for(let xx=Math.max(0,x-r|0);xx<Math.min(w,x+r);xx++){ const d=Math.hypot(xx-x,yy-y); if(d<r){ const i=yy*w+xx; const soft=Math.min(1,(r-d)/(r*0.35)); mask[i]=val?Math.max(mask[i],soft):Math.min(mask[i],1-soft); } } }
 let drawing=false;
 /* smart selection: an in-browser AI model finds the outline of the car, so a tap never spills onto the background */
+let carBox=null, detToken=0;
+const DET_SRC=`import {pipeline, RawImage} from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2';
+let det; self.onmessage=async e=>{ try{ det=det||await pipeline('object-detection','Xenova/yolos-tiny',{dtype:'q8'});
+  const {data,w,h}=e.data; const img=new RawImage(new Uint8ClampedArray(data),w,h,4).rgb();
+  const r=await det(img,{threshold:0.3}); self.postMessage({ok:true,r}); }catch(err){ self.postMessage({ok:false,err:String(err)}); } };`;
+let detWorker=null;
+function findCar(){ const token=++detToken; carBox=null;
+  return new Promise(res=>{ try{
+    if(!detWorker) detWorker=new Worker(URL.createObjectURL(new Blob([DET_SRC],{type:'text/javascript'})),{type:'module'});
+    const k=Math.min(1,640/Math.max(cph.width,cph.height)); const w=Math.round(cph.width*k), h=Math.round(cph.height*k);
+    const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d'); const t=document.createElement('canvas'); t.width=cph.width; t.height=cph.height; t.getContext('2d').putImageData(orig,0,0); g.drawImage(t,0,0,w,h);
+    const data=g.getImageData(0,0,w,h).data;
+    const timer=setTimeout(()=>res(null),60000);
+    detWorker.onmessage=e=>{ clearTimeout(timer); if(token!==detToken) return res(null); if(!e.data.ok) return res(null);
+      const cars=e.data.r.filter(o=>['car','truck','bus','motorcycle'].includes(o.label));
+      if(!cars.length) return res(null);
+      const area=o=>(o.box.xmax-o.box.xmin)*(o.box.ymax-o.box.ymin); cars.sort((a,b)=>area(b)*b.score-area(a)*a.score);
+      const b=cars[0].box, padX=(b.xmax-b.xmin)*0.04, padY=(b.ymax-b.ymin)*0.04;
+      carBox={x0:Math.max(0,(b.xmin-padX)/k), y0:Math.max(0,(b.ymin-padY)/k), x1:Math.min(cph.width,(b.xmax+padX)/k), y1:Math.min(cph.height,(b.ymax+padY)/k)}; res(carBox); };
+    detWorker.postMessage({data:data.buffer,w,h},[data.buffer]);
+  }catch(e){ res(null); } }); }
 let paintRef=null; let SAM=null, samEmb=null, samInputs=null, samPromise=null, samToken=0;
 const samStatus=t=>{ $('#samMsg').textContent=t; };
 async function samLoad(){ if(SAM) return SAM;
@@ -574,11 +595,13 @@ function samPrepare(){
   const token=++samToken; samEmb=null; samInputs=null;
   samStatus('Finding the car in your photo… this takes about 30 seconds. You can pick your wrap colour meanwhile.');
   samPromise=(async()=>{ try{
+      const carP=findCar();
       const {T,model,proc}=await samLoad();
       const c=document.createElement('canvas'); c.width=cph.width; c.height=cph.height; c.getContext('2d').putImageData(orig,0,0);
       const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92)); const img=await T.RawImage.fromBlob(blob);
       const inputs=await proc(img); const emb=await model.get_image_embeddings(inputs);
-      if(token!==samToken) return; samInputs=inputs; samEmb=emb; samStatus('Ready. Tap the car’s paint.');
+      await carP;
+      if(token!==samToken) return; samInputs=inputs; samEmb=emb; samStatus(carBox?'Ready. Tap the car’s paint.':'Ready. We couldn’t clearly find the car, so tap carefully on its paint.');
     }catch(e){ if(token===samToken) samStatus('Smart selection isn’t available on this device, so taps select by colour. Use “Brush off” to clean up.'); } })();
 }
 async function samMask(x,y){ /* returns null when the tap is on the background */
@@ -591,9 +614,10 @@ async function samMask(x,y){ /* returns null when the tap is on the background *
   // only outlines that contain the tap; skip ones that look like background (most of the photo, or touching 3+ edges)
   const W=cph.width, H=cph.height, ti=y*W+x; const info=[0,1,2].map(k=>{ const o=k*n; let a=0,t=0,bm=0,l=0,r=0;
     for(let i=0;i<n;i++) if(m[o+i]){ a++; const px=i%W, py=(i/W)|0; if(py===0)t=1; if(py===H-1)bm=1; if(px===0)l=1; if(px===W-1)r=1; }
-    return {k,a,edges:t+bm+l+r,has:!!m[o+ti]}; });
+    let inBox=a; if(carBox){ inBox=0; for(let i=0;i<n;i++) if(m[o+i]){ const px=i%W, py=(i/W)|0; if(px>=carBox.x0&&px<=carBox.x1&&py>=carBox.y0&&py<=carBox.y1) inBox++; } }
+    return {k,a,edges:t+bm+l+r,has:!!m[o+ti],inside:a?inBox/a:0}; });
   const areas=info.map(i=>i.a);
-  const good=info.filter(i=>i.has && i.a>n*0.002 && i.a<n*0.65 && i.edges<3);
+  const good=info.filter(i=>i.has && i.a>n*0.002 && i.a<n*0.65 && (carBox ? i.inside>0.8 : i.edges<3));
   if(!good.length) return null;
   const byArea=good.sort((p,q)=>q.a-p.a).map(i=>i.k);
   const wholeK=byArea[0];
@@ -615,6 +639,7 @@ cph.addEventListener('pointerdown',async e=>{ if(!orig||busy) return; const [x,y
   if(tool==='fill'||tool==='whole'||tool==='remove'){ busy=true;
     try{
       if(samPromise && !samEmb){ samStatus('One moment, still finding your car… your tap will apply as soon as it’s ready.'); await samPromise; }
+      if(carBox && (x<carBox.x0||x>carBox.x1||y<carBox.y0||y>carBox.y1)){ samStatus('That’s outside the car. Tap the car’s painted bodywork.'); return; }
       history.push(mask.slice()); if(history.length>20) history.shift();
       let M=null; if(samEmb){ try{ samStatus('Selecting…'); M=await samMask(x,y); }catch{ M=undefined; } }
       const n=cph.width*cph.height;
