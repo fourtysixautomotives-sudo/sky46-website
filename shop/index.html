@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (Analytics) -->
+<script>if(!/[?&]demo\b/.test(location.search)){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-PK4ZMHJC';document.head.appendChild(s);}
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';if(/wa\.me|whatsapp/i.test(h))gtag('event','generate_lead',{method:'whatsapp',page:location.pathname});else if(/^tel:/.test(h))gtag('event','generate_lead',{method:'phone',page:location.pathname});else if(/^mailto:/.test(h))gtag('event','generate_lead',{method:'email',page:location.pathname});},true);</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shop | SKY46 Detail Center</title>
@@ -286,6 +290,8 @@ function checkout(){
     $('#place').disabled = true; $('#place').textContent='Placing your order…'; $('#err').textContent='';
     const {data,error} = await sb.rpc('place_order',{p_customer:{name:v('#cn'),email:v('#ce'),phone:v('#cp'),address:v('#ca'),city:v('#cc'),postcode:v('#cz'),notes:v('#cnote')},p_items:cart.map(l=>({id:l.id,qty:l.qty})),p_delivery:dl(),p_discount:v('#cd')||null});
     if(error){ $('#place').disabled=false; $('#place').textContent='Place order'; $('#err').textContent = (error.message||'Something went wrong.').replace(/^.*?: /,''); return; }
+    try{ const its=cart.map(l=>{ const p=prod(l.id)||{}; return {item_id:p.sku||l.id,item_name:p.name,price:+p.price||0,quantity:l.qty}; });
+      gtag('event','purchase',{currency:'EUR',transaction_id:String((data&&(data.order_number||data.id))||Date.now()),value:its.reduce((a,i)=>a+i.price*i.quantity,0),items:its}); }catch{}
     cart=[]; saveCart(); await load().catch(()=>{}); grid();
     openD(`<div class="dh"><h2 id="dtitle">Order placed</h2><button class="x" aria-label="Close">×</button></div>
       <div class="db done"><img src="../logo.png" alt=""><h3 style="font-size:26px">Thank you!</h3><p style="margin:10px 0 18px;color:#c3cad0">Your order <b>#${esc(data.number)}</b> is in. Total <b>${eur(data.total)}</b>${Number(data.discount)?` (you saved ${eur(data.discount)})`:''}.</p><p style="color:#c3cad0">We'll contact you shortly to confirm payment and ${dl()==='pickup'?'pickup':'delivery'}. Questions? Call <a href="tel:+35796857595">+357 96 857595</a>.</p></div>
