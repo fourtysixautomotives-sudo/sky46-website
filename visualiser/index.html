@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wrap visualiser | SKY46 Detail Center</title>
-<meta name="description" content="See your car in a new wrap before you book. Pick your car or upload a photo and try 3M, Avery Dennison and Arlon wrap colours in 360°.">
+<meta name="description" content="See your car in a new wrap before you book. Pick your car and try 3M, Avery Dennison and Arlon wrap colours in 360°.">
 <link rel="icon" href="../favicon.png">
 <meta property="og:title" content="SKY46 Wrap visualiser">
 <meta property="og:description" content="Try 3M, Avery Dennison and Arlon wraps on your car in 360° before you book.">
@@ -107,10 +107,10 @@
 <section class="intro pad">
   <div><h1>Try a wrap <span class="g">before we fit it</span></h1></div>
   <div style="display:grid;gap:12px;justify-items:start">
-    <p>Pick your car or upload a photo of it, then try the 3M, Avery Dennison and Arlon colours we install.</p>
-    <div class="tabs" role="tablist" aria-label="How to show your car">
+    <p>Pick your car, then try the 3M, Avery Dennison and Arlon colours we install.</p>
+    <div class="tabs" role="tablist" aria-label="How to show your car" hidden>
       <button role="tab" id="t3d" aria-selected="true" aria-controls="stage">Choose my car · 360°</button>
-      <button role="tab" id="tph" aria-selected="false" aria-controls="stage">Upload my photo</button>
+      <button role="tab" id="tph" aria-selected="false" aria-controls="stage" hidden>Upload my photo</button>
     </div>
   </div>
 </section>
@@ -785,13 +785,13 @@ function setMode(m){ S.mode=m; const is3d=m==='3d';
   $('#carStep').style.order=is3d?0:1; document.querySelectorAll('#carStep .chips,#carStep .fine').forEach(e=>e.hidden=!is3d); $('#realCtl').hidden=!(is3d&&realOn);
   if(!is3d) $('#photoStep').after($('#carStep')); else $('#photoStep').before($('#carStep'));
   if(is3d) resize(); updateLabels(); }
-$('#t3d').onclick=()=>setMode('3d'); $('#tph').onclick=()=>setMode('photo');
+$('#t3d').onclick=()=>setMode('3d'); 
 function applyWrap(){ if(S.wrap) setPaint(S.wrap.w); if(S.mode==='photo') render(); if(realOn) applyReal(); }
 
 drawBrands(); drawSwatches();
 // start on a popular colour so the car is not grey
 pickWrap('3M', W['3M'].items.find(w=>w[1]==='S261')); drawSwatches();
-if(location.hash==='#photo') setMode('photo');
+/* photo upload switched off: always open the 3D view */ if(location.hash==='#photo') history.replaceState(null,'',location.pathname+location.search);
 </script>
 </body>
 </html>
