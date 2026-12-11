@@ -156,7 +156,7 @@
           <button class="chip" id="reset">Start again</button>
           <button class="chip" id="newPhoto">New photo</button>
         </div>
-        <div class="range"><span>How far it spreads</span><input type="range" id="tol" min="6" max="60" value="22" aria-label="How far the colour selection spreads"></div>
+        <div class="range"><span>How far it spreads</span><input type="range" id="tol" min="8" max="60" value="26" aria-label="How far the colour selection spreads"></div>
         <div class="range" style="margin-top:6px"><span>Brush size</span><input type="range" id="brush" min="6" max="90" value="28" aria-label="Brush size"></div>
         <div class="row" style="margin-top:8px"><button class="chip" id="compare" aria-pressed="false">Show original</button><span></span></div>
         <p class="fine">Tap the car's paint in a few places. Use “Brush off” on windows, lights or tyres if they get picked up.</p>
@@ -528,12 +528,16 @@ $('#file').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const img=new
   history=[]; $('#drop').hidden=true; cph.hidden=false; render(); URL.revokeObjectURL(img.src); }; img.src=URL.createObjectURL(f); };
 function pt(e){ const r=cph.getBoundingClientRect(); return [Math.floor((e.clientX-r.left)/r.width*cph.width), Math.floor((e.clientY-r.top)/r.height*cph.height)]; }
 function flood(x,y){ const w=cph.width,h=cph.height, tol=+$('#tol').value; const s=y*w+x; const sL=labL[s],sa=labA[s],sb=labB[s];
-  const seen=new Uint8Array(w*h); const stack=[s]; seen[s]=1; const add=[];
-  const near=i=>{ const dL=(labL[i]-sL)*0.4, da=labA[i]-sa, db=labB[i]-sb; return Math.sqrt(dL*dL+da*da+db*db)<tol; };
+  // spread only across smooth paint: close to the tapped colour AND no hard edge between neighbours
+  const seen=new Uint8Array(w*h); const stack=[s]; seen[s]=1; const add=[]; const step=Math.max(2.5,tol*0.4);
+  const ok=(i,j)=>{ const dL=(labL[i]-sL)*0.45, da=(labA[i]-sa)*1.5, db=(labB[i]-sb)*1.5; if(Math.sqrt(dL*dL+da*da+db*db)>=tol) return false;
+    const eL=labL[i]-labL[j], ea=labA[i]-labA[j], eb=labB[i]-labB[j]; return Math.sqrt(eL*eL*0.5+ea*ea+eb*eb)<step; };
   while(stack.length){ const i=stack.pop(); add.push(i); const px=i%w, py=(i/w)|0;
-    if(px>0&&!seen[i-1]&&near(i-1)){seen[i-1]=1;stack.push(i-1);} if(px<w-1&&!seen[i+1]&&near(i+1)){seen[i+1]=1;stack.push(i+1);}
-    if(py>0&&!seen[i-w]&&near(i-w)){seen[i-w]=1;stack.push(i-w);} if(py<h-1&&!seen[i+w]&&near(i+w)){seen[i+w]=1;stack.push(i+w);} }
-  add.forEach(i=>mask[i]=1); }
+    if(px>0&&!seen[i-1]&&ok(i-1,i)){seen[i-1]=1;stack.push(i-1);} if(px<w-1&&!seen[i+1]&&ok(i+1,i)){seen[i+1]=1;stack.push(i+1);}
+    if(py>0&&!seen[i-w]&&ok(i-w,i)){seen[i-w]=1;stack.push(i-w);} if(py<h-1&&!seen[i+w]&&ok(i+w,i)){seen[i+w]=1;stack.push(i+w);} }
+  // fill tiny holes (badges of reflection) inside the selection
+  add.forEach(i=>mask[i]=1);
+  for(let pass=0;pass<2;pass++) for(let yy=1;yy<h-1;yy++) for(let xx=1;xx<w-1;xx++){ const i=yy*w+xx; if(mask[i]>=1) continue; const n=(mask[i-1]>=1)+(mask[i+1]>=1)+(mask[i-w]>=1)+(mask[i+w]>=1); if(n>=3) mask[i]=1; } }
 function brush(x,y,val){ const r=+$('#brush').value*(cph.width/cph.getBoundingClientRect().width), w=cph.width,h=cph.height;
   for(let yy=Math.max(0,y-r|0);yy<Math.min(h,y+r);yy++)for(let xx=Math.max(0,x-r|0);xx<Math.min(w,x+r);xx++){ const d=Math.hypot(xx-x,yy-y); if(d<r){ const i=yy*w+xx; const soft=Math.min(1,(r-d)/(r*0.35)); mask[i]=val?Math.max(mask[i],soft):Math.min(mask[i],1-soft); } } }
 let drawing=false;
