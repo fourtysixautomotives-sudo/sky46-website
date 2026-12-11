@@ -582,7 +582,8 @@ async function samMask(x,y){
   const byArea=[...(ok.length?ok:[0,1,2])].sort((a,b)=>areas[b]-areas[a]);
   const wholeK=byArea[0];
   const parts=byArea.filter(k=>areas[k]<areas[wholeK]*0.6); const partK=parts.length?parts.sort((a,b)=>sc[b]-sc[a])[0]:wholeK;
-  return { whole:m.subarray(wholeK*n,(wholeK+1)*n), part:m.subarray(partK*n,(partK+1)*n) };
+  const smallK=byArea[byArea.length-1];
+  return { whole:m.subarray(wholeK*n,(wholeK+1)*n), part:m.subarray(partK*n,(partK+1)*n), small:m.subarray(smallK*n,(smallK+1)*n), smallArea:areas[smallK]/n };
 }
 let busy=false;
 function softEdge(){ const w=cph.width,h=cph.height, src=mask.slice();
@@ -596,7 +597,7 @@ cph.addEventListener('pointerdown',async e=>{ if(!orig||busy) return; const [x,y
       const n=cph.width*cph.height;
       if(!M){ if(tool==='remove'){ const keep=mask.slice(); mask.fill(0); flood(x,y,null); for(let i=0;i<n;i++) mask[i]=mask[i]>0?0:keep[i]; } else flood(x,y,null); }
       else if(tool==='fill'){ flood(x,y,M.whole); samStatus('Done. Tap any panel that didn’t change, or use “Brush off” on wheels or trim.'); }
-      else { const keep=mask.slice(); mask.fill(0); flood(x,y,M.whole); for(let i=0;i<n;i++) mask[i]=mask[i]>0?0:keep[i]; samStatus('Removed.'); }
+      else { const P=(M.part!==M.whole)?M.part:M.small; for(let i=0;i<n;i++) if(P[i]) mask[i]=0; samStatus('Removed. Tap again on anything else to take out, or use “Brush off”.'); }
       if(M) softEdge();
       render();
     } finally { busy=false; }
