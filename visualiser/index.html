@@ -16,6 +16,7 @@
     --magenta:#9a4fc0;--violet:#6f7fdc;--blue:#4fb0e6;--cyan:#3fe0f0;
     --grad:linear-gradient(115deg,var(--magenta) 0%,var(--violet) 35%,var(--blue) 68%,var(--cyan) 100%)}
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  [hidden]{display:none!important}
   body{font-family:Tektur,system-ui,sans-serif;background:var(--black);color:var(--light);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
   body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;
     background:radial-gradient(40vmax 34vmax at 12% 18%,rgba(154,79,192,.22),transparent 70%),radial-gradient(44vmax 36vmax at 88% 46%,rgba(111,127,220,.18),transparent 70%),radial-gradient(38vmax 30vmax at 30% 92%,rgba(63,224,240,.12),transparent 70%)}
@@ -197,6 +198,7 @@ const FIN = {gloss:'Gloss',highgloss:'High gloss',satin:'Satin',matte:'Matte',gm
 const FGROUP = {All:null, Gloss:['gloss','highgloss','gmetal'], Satin:['satin','smetal'], Matte:['matte','mmetal'], 'Colour flip':['flip','sflip'], Special:['chrome','brushed','carbon']};
 
 /* ---------------- state ---------------- */
+let sfApi=null, sfResults=[], sfIndex=0, paintMats=[], allMats=[], realOn=false, tapping=false;
 const S = { mode:'3d', brand:Object.keys(window.SKY46_WRAPS)[0], group:'All', wrap:null, body:'sedan' };
 
 /* ---------------- car list ---------------- */
@@ -574,7 +576,7 @@ function paintPhoto(){
 }
 
 /* ---------------- the customer's real car: 3D models from Sketchfab, repainted live ---------------- */
-const sf=$('#sf'); let sfApi=null, sfResults=[], sfIndex=0, paintMats=[], allMats=[], realOn=false, tapping=false;
+const sf=$('#sf');
 const BAD=/\b(kit|widebody|wide body|low ?poly|pack|models|mod|zombie|armou?red|wreck|rust|rusty|police|toy|lego|game|cartoon|chibi|stylized|concept|drift|rally|race ?car|gt3|gt4|interior|engine|wheel|rim|tuning|tuned|crash|damaged|destroyed|bundle|collection)\b/i;
 function rankResults(list, make, model, year){
   const toks=(make+' '+model).toLowerCase().replace(/[^a-z0-9. -]/g,' ').split(/\s+/).filter(t=>t.length>1 || /\d/.test(t));
