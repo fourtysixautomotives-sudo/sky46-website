@@ -52,6 +52,8 @@
   header nav a{text-decoration:none;color:#dfe5e7}
   header nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
   .book{border:1px solid rgba(238,243,243,.5);padding:10px 18px;text-decoration:none}
+  .hd-r{display:flex;gap:10px;align-items:center}
+  .shop-m{display:none;text-decoration:none;padding:8px 14px;background:var(--grad);color:#fff;font-size:14px}
   .book:hover{background:var(--grad);border-color:transparent}
 
   /* ---------- Hero: three clips, three words ---------- */
@@ -163,6 +165,7 @@
     .about,.work{padding-top:72px;padding-bottom:72px}
     .intro{padding-top:64px;padding-bottom:64px}
     .mark span{display:none}
+    .shop-m{display:inline-block}
     .book{padding:8px 12px;font-size:14px}
   }
 </style>
@@ -176,8 +179,9 @@
     <a href="#studio">Studio</a>
     <a href="#about">About</a>
     <a href="#work">Work</a>
+    <a href="shop/">Shop</a>
   </nav>
-  <a class="book" href="#contact">Book a consultation</a>
+  <div class="hd-r"><a class="shop-m" href="shop/">Shop</a><a class="book" href="#contact">Book a consultation</a></div>
 </header>
 
 <main>
@@ -204,7 +208,7 @@
     <div>
       <p>Specialising in supercars, luxury vehicles and everyday automotive excellence, SKY46 delivers exceptional Paint Protection Film, advanced ceramic coatings and high-end detailing.</p>
       <p class="care">Every vehicle deserves extraordinary care.</p>
-      <a class="btn" href="#contact">Book a consultation</a><a class="btn ghost" href="tel:+35796857595">Call the studio</a>
+      <a class="btn" href="#contact">Book a consultation</a><a class="btn ghost" href="shop/">Shop our products</a>
     </div>
   </section>
 
