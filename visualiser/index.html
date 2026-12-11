@@ -174,6 +174,8 @@
         <h2><b>2</b>WRAP BRAND</h2>
         <div class="brands" id="brands"></div>
         <div class="chips" id="finishes" style="margin-bottom:12px"></div>
+        <label class="f" style="margin-bottom:10px">Search colours<input id="wq" type="search" placeholder="e.g. Nardo, red, G12" autocomplete="off"></label>
+        <p class="fine" id="wcount" style="margin-bottom:8px"></p>
         <div class="swatches" id="swatches"></div>
       </div>
     </div>
@@ -336,11 +338,14 @@ function swatchCSS(w){
 }
 function drawSwatches(){
   const data=W[S.brand]; const allow=FGROUP[S.group];
-  const items=(data.items||[]).filter(w=>!allow||allow.includes(w[2]));
+  const q=($('#wq').value||'').trim().toLowerCase();
+  const items=(data.items||[]).filter(w=>(!allow||allow.includes(w[2])) && (!q || (w[0]+' '+w[1]).toLowerCase().includes(q)));
+  $('#wcount').textContent=`${items.length} of ${data.items.length} ${data.range||S.brand} colours`;
   $('#swatches').innerHTML = items.length ? items.map((w,i)=>`<button class="sw" data-i="${data.items.indexOf(w)}" aria-pressed="${S.wrap&&S.wrap.brand===S.brand&&S.wrap.w===w}" title="${esc(w[0])}${w[1]?' · '+esc(w[1]):''} · ${FIN[w[2]]}"><i style="${swatchCSS(w)}"></i><span>${esc(w[0])}</span></button>`).join('')
     : `<p class="empty">${data.items.length?'No colours with this finish.':'Colours for '+esc(S.brand)+' are coming soon. Ask us to see the swatch book at the studio.'}</p>`;
   document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{ pickWrap(S.brand, data.items[b.dataset.i]); drawSwatches(); });
 }
+$('#wq').addEventListener('input',()=>drawSwatches());
 function pickWrap(brand, w){ S.wrap={brand,w}; applyWrap(); updateLabels(); }
 function updateLabels(){
   const car=carName(); $('#carLabel').textContent = S.mode==='photo' ? (car||'Your car') : (car||'Your car');
@@ -743,7 +748,8 @@ async function findReal(){
   }catch(e){ $('#realMsg').textContent='The 3D library didn’t answer. Showing the simple shape for now.'; showGeneric(); }
   finally{ $('#showReal').disabled=false; }
 }
-function loadReal(){
+let autoTries=0;
+function loadReal(auto){ if(!auto) autoTries=0;
   const m=sfResults[sfIndex]; if(!m) return; realOn=true; paintMats=[]; allMats=[];
   canvas.style.display='none'; sf.hidden=false; $('#sfLoading').hidden=false; $('#sfLoading').textContent='Loading your car in 3D…';
   $('#realCtl').hidden=false; $('#nextModel').hidden=sfResults.length<2; $('#spinCtl').style.display='none'; $('#hint3d').style.display='none';
@@ -752,15 +758,21 @@ function loadReal(){
   client.init(m.uid,{autostart:1,preload:1,autospin:reduce?0:0.25,ui_infos:0,ui_controls:0,ui_stop:0,ui_hint:0,ui_inspector:0,ui_ar:0,ui_help:0,ui_settings:0,ui_vr:0,ui_fullscreen:0,ui_annotations:0,ui_watermark_link:0,ui_theme:'dark',
     success(api){ sfApi=api; api.start(); api.addEventListener('viewerready',()=>{ $('#sfLoading').hidden=true;
         api.getMaterialList((err,mats)=>{ if(err) return; allMats=mats; paintMats=guessPaint(mats);
-          if(!paintMats.length) $('#realMsg').innerHTML+='<br>Tap “Tap the paint”, then tap the car’s bodywork so we know what to wrap.';
+          if(!paintMats.length){ // this model's paint isn't a separate part, so recolouring would change wheels, glass and seats too: try the next version
+            if(autoTries<sfResults.length-1){ autoTries++; sfIndex=(sfIndex+1)%sfResults.length; $('#realMsg').textContent='This 3D version can’t be wrapped cleanly, trying another…'; return loadReal(true); }
+            $('#realMsg').innerHTML+='<br>We couldn’t find a version of this car where only the paint can be changed. Tap “Tap the paint”, then tap the bodywork, or use “Simple shape”.'; }
           applyReal(); }); });
       api.addEventListener('click',info=>{ if(!tapping||!info||!info.material) return; const mm=allMats.find(x=>x.name===info.material.name)||info.material;
+        if(!wrappable(mm)){ $('#realMsg').textContent='That part can’t be wrapped (glass, wheels, lights or trim, or this model joins it to other parts). Tap the painted bodywork.'; return; }
         if(!paintMats.some(x=>x.name===mm.name)) paintMats.push(mm); applyReal(); },{pick:'slow'}); },
-    error(){ $('#sfLoading').textContent='This 3D model can’t be shown here.'; if(sfResults.length>sfIndex+1){ sfIndex++; loadReal(); } else showGeneric(); } });
+    error(){ $('#sfLoading').textContent='This 3D model can’t be shown here.'; if(sfResults.length>sfIndex+1){ sfIndex++; autoTries++; loadReal(true); } else showGeneric(); } });
 }
-const PAINT_YES=/paint|body|carpaint|car_?paint|exterior|lack|colou?r|primary|main|shell|kuzov|karosserie/i;
+const PAINT_YES=/paint|body|carpaint|car_?paint|exterior|lack|kuzov|karosserie|bodywork/i;
 const PAINT_NO=/glass|window|windshield|rim|wheel|tyre|tire|chrome|light|lamp|interior|seat|plastic|rubber|logo|badge|emblem|carbon|brake|disc|caliper|mirror_?glass|grill|grille|plate|emiss|leather|dash|steer|engine|exhaust|black_?trim|trim|matte_?black|under|shadow|decal|sticker|text|mesh_?light/i;
-function guessPaint(mats){ return mats.filter(m=>PAINT_YES.test(m.name)&&!PAINT_NO.test(m.name)); }
+/* a material is only wrappable if it is plain paint: a flat colour, not a picture (texture) that also holds wheels, glass, seats etc. */
+function textured(m){ const c=m.channels||{}; return ['AlbedoPBR','DiffusePBR','DiffuseColor'].some(k=>c[k]&&c[k].enable!==false&&c[k].texture); }
+function wrappable(m){ return !PAINT_NO.test(m.name||'') && !textured(m) && allMats.length>2; }
+function guessPaint(mats){ return mats.filter(m=>PAINT_YES.test(m.name)&&wrappable(m)); }
 function hexLin(h){ const n=parseInt(h.slice(1),16); return [n>>16&255,n>>8&255,n&255].map(v=>LUT[v]); }
 function applyReal(){
   if(!sfApi||!S.wrap||!paintMats.length) return;
