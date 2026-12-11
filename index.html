@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SKY46 Detail Center | PPF, ceramic coating and premium detailing in Cyprus</title>
 <meta name="claude:search" content="Website for a car detailing studio. Opens with three side-by-side video panels, followed by a services list, a honeycomb of studio clips and photos, an about section and contact details. Dark automotive landing page.">
+<link rel="icon" href="favicon.png">
 <meta name="description" content="Premium automotive detailing and protection in Cyprus. Paint Protection Film, ceramic coatings, paint correction and high-end detailing for supercars, luxury and everyday cars. Tseri, Nicosia.">
 <meta property="og:title" content="SKY46 Detail Center">
 <meta property="og:description" content="Precision. Protection. Perfection. Premium automotive detailing and protection in Cyprus.">
@@ -18,10 +19,10 @@
     --graphite:#1c1f22;
     --light:#eef3f3;      /* the hexagon light wall */
     --steel:#8a949a;
-    --magenta:#c21fe0;    /* SKY46 logo, left to right */
-    --violet:#7b2ff7;
-    --blue:#3a6cf4;
-    --cyan:#00b8e6;
+    --magenta:#9a4fc0;    /* SKY46 logo, left to right */
+    --violet:#6f7fdc;
+    --blue:#4fb0e6;
+    --cyan:#3fe0f0;
     --grad:linear-gradient(115deg,var(--magenta) 0%,var(--violet) 35%,var(--blue) 68%,var(--cyan) 100%);
     --wide:"wdth" 125;
   }
@@ -33,9 +34,9 @@
   :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   /* one continuous night: logo-coloured light drifting behind every section */
   body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;
-    background:radial-gradient(40vmax 34vmax at 12% 18%,rgba(194,31,224,.22),transparent 70%),
-               radial-gradient(44vmax 36vmax at 88% 46%,rgba(58,108,244,.20),transparent 70%),
-               radial-gradient(38vmax 30vmax at 30% 92%,rgba(0,184,230,.16),transparent 70%)}
+    background:radial-gradient(40vmax 34vmax at 12% 18%,rgba(154,79,192,.24),transparent 70%),
+               radial-gradient(44vmax 36vmax at 88% 46%,rgba(111,127,220,.20),transparent 70%),
+               radial-gradient(38vmax 30vmax at 30% 92%,rgba(63,224,240,.14),transparent 70%)}
   @media (prefers-reduced-motion:no-preference){body::before{animation:drift 26s ease-in-out infinite alternate}
     @keyframes drift{to{transform:translate3d(6vmax,-4vmax,0) rotate(8deg)}}}
   .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -45,7 +46,7 @@
 
   /* ---------- Header ---------- */
   header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding-top:26px}
-  .mark{font-family:Tektur,sans-serif;font-weight:900;font-size:22px;text-decoration:none;letter-spacing:.02em}
+  .mark{display:flex;align-items:center;gap:10px;font-family:Tektur,sans-serif;font-weight:900;font-size:22px;text-decoration:none;letter-spacing:.02em}
   .mark span{font-weight:400;font-size:14px;margin-left:10px;color:#c9d0d3}
   header nav{display:flex;gap:28px;font-size:15px}
   header nav a{text-decoration:none;color:#dfe5e7}
@@ -99,6 +100,7 @@
   .comb .row + .row{}
     .comb .cell{position:relative;background:var(--grad);padding:3px}
   .comb .cell>*{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+  .comb .logo-cell img{object-fit:contain;padding:18%;background:var(--black)}
   .comb .row:nth-child(2) .cell{background:linear-gradient(115deg,var(--blue),var(--cyan),var(--magenta))}
   /* the LED hexagon tubes from the studio wall: lit outlines */
   .comb .glow{background:var(--light);box-shadow:0 0 40px var(--light)}
@@ -112,9 +114,11 @@
   .about .lead{font-size:clamp(20px,1.8vw,26px);line-height:1.45;font-weight:450;max-width:30ch}
   .about .body p{margin-bottom:20px;max-width:58ch;color:#c3cad0}
   .about .body p:last-child{margin-bottom:0}
-  .about .sign{margin-top:clamp(60px,8vw,110px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+  .about .sign{margin-top:clamp(60px,8vw,110px);display:flex;justify-content:flex-start;align-items:center;gap:20px;flex-wrap:wrap}
   .about .sign strong{font-family:Tektur,sans-serif;font-weight:800;font-size:clamp(20px,2.4vw,36px)}
-  .about .sign span{font-size:15px;color:var(--steel)}
+  .mark img{width:34px;height:auto}
+  .sign-logo{width:64px;height:auto}
+  .about .sign span{margin-left:auto;font-size:15px;color:var(--steel)}
 
   /* ---------- Work strip ---------- */
   .work{padding-top:clamp(100px,12vw,170px);padding-bottom:clamp(60px,8vw,110px)}
@@ -166,7 +170,7 @@
 <body>
 
 <header class="pad">
-  <a class="mark" href="#">SKY46<span>Detail Center</span></a>
+  <a class="mark" href="#"><img src="logo.png" alt="" width="34" height="37">SKY46<span>Detail Center</span></a>
   <nav aria-label="Main">
     <a href="#services">Services</a>
     <a href="#studio">Studio</a>
@@ -242,7 +246,7 @@
       </div>
       <div class="row">
         <div class="cell"><img src="hex-amg-lift.jpg" alt="" loading="lazy"></div>
-        <div class="cell"><img src="hero-ferrari.jpg" alt="" loading="lazy"></div>
+        <div class="cell logo-cell"><img src="logo.png" alt="" loading="lazy"></div>
         <div class="cell"><video data-lazy src="v-ferrari.mp4" poster="v-ferrari.jpg" muted loop playsinline preload="none"></video></div>
         <div class="cell"><img src="hex-huracan-caliper.jpg" alt="" loading="lazy"></div>
       </div>
@@ -272,7 +276,7 @@
         </div>
       </div>
       <div class="sign">
-        <strong class="g">Exceptional cars. Exceptional care. No compromises.</strong>
+        <img class="sign-logo" src="logo.png" alt="SKY46 logo" width="64" height="70"><strong class="g">Exceptional cars. Exceptional care. No compromises.</strong>
         <span>SKY46 Detail Center, Tseri</span>
       </div>
     </div>
