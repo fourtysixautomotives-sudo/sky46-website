@@ -810,18 +810,19 @@ async function detectPaint(api,mats){
   const res=[];
   const cands=mats.filter(m=>!NOT_PAINT.test(m.name||'')&&!textured(m)&&!transparent(m));
   for(const m of cands){
-    api.setMaterial(magentaOf(m)); await sleep(200);
+    api.setMaterial(magentaOf(m)); await sleep(130);
     const after=await shot(api);
     /* count only pixels that really turned the test colour: parts whose colour is baked into the 3D mesh stay their old colour and don't count */
     const share=diffShare(base,after,true);
-    api.setMaterial(m); await sleep(140);
+    api.setMaterial(m); await sleep(80);
     res.push({m,share,col:baseColor(m),ok:true});
   }
   window.__sky46paint=res.map(r=>r.m.name+':'+(r.share*100).toFixed(1)+(r.ok?'':'x')).join(' ');
   const total=res.reduce((t,r)=>t+r.share,0);
   const ranked=res.filter(r=>r.ok).sort((x,y)=>y.share-x.share); const top=ranked[0];
-  /* the paint has to be the big, clearly visible skin of the car: at least 8% of the view and most of what can change colour */
-  if(!top||top.share<0.08||top.share<total*0.4) return [];
+  /* the paint has to be the biggest part that takes the new colour, and most of everything that can change colour */
+  const named=PAINT_YES.test(top?top.m.name:'');
+  if(!top||top.share<(named?0.02:0.03)||top.share<total*0.4) return [];
   const same=(x,y)=>Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])<0.03;
   return ranked.filter(r=>r===top||(r.share>0.003&&same(r.col,top.col))).map(r=>r.m);
 }
