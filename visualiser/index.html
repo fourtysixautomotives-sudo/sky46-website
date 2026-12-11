@@ -141,7 +141,7 @@
           <label class="f">Year<select id="year"></select></label>
         </div>
         <div class="row">
-          <label class="f">Model<input id="model" list="models" placeholder="e.g. M4, 911, Golf" autocomplete="off"><datalist id="models"></datalist></label>
+          <label class="f">Model<select id="modelSel" disabled><option value="">Choose make first</option></select><input id="modelOther" placeholder="Type your model" autocomplete="off" hidden style="margin-top:6px"></label>
           <label class="f">Spec / trim<input id="spec" placeholder="e.g. Competition, GTS" autocomplete="off"></label>
         </div>
         <div class="realcar" id="realBox">
@@ -276,7 +276,8 @@ function guessBody(make, model, nhtsaType){
   return 'sedan';
 }
 
-const makeSel=$('#make'), yearSel=$('#year'), modelIn=$('#model'), specIn=$('#spec');
+const makeSel=$('#make'), yearSel=$('#year'), specIn=$('#spec'), modelSel=$('#modelSel'), modelOther=$('#modelOther');
+const modelIn={ get value(){ return modelSel.value==='__other' ? modelOther.value : modelSel.value; }, set value(v){ modelSel.value=v; if(modelSel.value!==v){ modelSel.value=''; } } };
 makeSel.innerHTML = '<option value="">Choose make</option>' + MAKES.map(m=>`<option>${esc(m)}</option>`).join('');
 const thisYear = new Date().getFullYear()+1;
 yearSel.innerHTML = Array.from({length:thisYear-1989},(_,i)=>thisYear-i).map(y=>`<option ${y===thisYear-1?'selected':''}>${y}</option>`).join('');
@@ -284,8 +285,10 @@ $('#bodies').innerHTML = Object.entries(BODY).map(([k,v])=>`<button class="chip"
 document.querySelectorAll('[data-body]').forEach(b=>b.onclick=()=>{ setBody(b.dataset.body); S.bodyLocked=true; });
 
 let nhtsaTypes = {};
+let modelsToken=0;
 async function loadModels(){
-  const make=makeSel.value, year=yearSel.value; nhtsaTypes={};
+  const make=makeSel.value, year=yearSel.value; nhtsaTypes={}; const token=++modelsToken;
+  if(make){ modelSel.disabled=true; modelSel.innerHTML='<option value="">Loading models…</option>'; }
   const list = new Set(EXTRA[make]||[]);
   const api = make in NHTSA ? NHTSA[make] : make;
   if (api && make!=='Other'){
@@ -293,18 +296,24 @@ async function loadModels(){
     const [all, mpv, truck] = await Promise.all([get(''), get('Multipurpose Passenger Vehicle (MPV)'), get('Truck')]);
     all.forEach(n=>list.add(n)); mpv.forEach(n=>{ list.add(n); nhtsaTypes[n.toLowerCase()]='suv'; }); truck.forEach(n=>{ list.add(n); nhtsaTypes[n.toLowerCase()]='truck'; });
   }
-  $('#models').innerHTML=[...list].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(n=>`<option value="${esc(n)}">`).join('');
+  if(token!==modelsToken) return;
+  const keep=modelSel.value;
+  const names=[...list].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  modelSel.innerHTML = (make ? `<option value="">${names.length?'Choose model':'No models found'}</option>`+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')+'<option value="__other">My model isn’t listed</option>' : '<option value="">Choose make first</option>');
+  modelSel.disabled=!make;
+  if(keep && [...modelSel.options].some(o=>o.value===keep)) modelSel.value=keep;
 }
 function carChanged(){
   const make=makeSel.value, model=modelIn.value.trim();
   if(!S.bodyLocked && (make||model)) setBody(guessBody(make, model, nhtsaTypes[model.toLowerCase()]));
   updateLabels();
 }
-makeSel.onchange=()=>{ S.bodyLocked=false; modelIn.value=''; loadModels(); carChanged(); };
+makeSel.onchange=()=>{ S.bodyLocked=false; modelSel.value=''; modelOther.hidden=true; modelOther.value=''; loadModels(); carChanged(); };
 yearSel.onchange=()=>{ loadModels(); updateLabels(); };
-modelIn.oninput=()=>{ S.bodyLocked=false; carChanged(); };
+modelSel.onchange=()=>{ const other=modelSel.value==='__other'; modelOther.hidden=!other; if(other) modelOther.focus(); S.bodyLocked=false; carChanged(); };
+modelOther.oninput=()=>{ S.bodyLocked=false; carChanged(); };
 specIn.oninput=updateLabels;
-[modelIn,specIn].forEach(i=>i.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); findReal(); } }));
+[modelOther,specIn].forEach(i=>i.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); findReal(); } }));
 function carName(){ return [yearSel.value&&makeSel.value?yearSel.value:'', makeSel.value==='Other'?'':makeSel.value, modelIn.value.trim(), specIn.value.trim()].filter(Boolean).join(' '); }
 
 /* ---------------- wrap picker ---------------- */
