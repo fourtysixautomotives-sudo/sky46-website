@@ -9,7 +9,7 @@
 <meta name="description" content="Premium automotive detailing and protection in Cyprus. Paint Protection Film, ceramic coatings, paint correction and high-end detailing for supercars, luxury and everyday cars. Tseri, Nicosia.">
 <meta property="og:title" content="SKY46 Detail Center">
 <meta property="og:description" content="Precision. Protection. Perfection. Premium automotive detailing and protection in Cyprus.">
-<meta property="og:image" content="hero-ferrari.jpg">
+<meta property="og:image" content="https://sky46detailcenter.com/hero-ferrari.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tektur:wdth,wght@75..100,400..900&display=swap" rel="stylesheet">
@@ -149,6 +149,18 @@
   .shop-float.on{opacity:1;transform:none;pointer-events:auto}
   footer{color:var(--steel);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:30px;font-size:14px;color:var(--steel)}
 
+  .wrapdemo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:56px;padding-bottom:20px}
+  .wd-text p:first-child{font-size:clamp(18px,1.6vw,22px);max-width:44ch;color:#c3cad0}
+  .wd-text p strong{font-weight:800}
+  .wd-sw{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 10px}
+  .wd-sw button{width:38px;height:38px;border:2px solid transparent;background:var(--c);cursor:pointer;padding:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+  .wd-sw button[aria-pressed=true]{border-color:#4fd2e6}
+  .wd-now{font-size:14px;color:#9aa4a9;min-height:1.4em;margin-bottom:18px}
+  .wd-stage{position:relative;display:block;aspect-ratio:16/10;background:radial-gradient(120% 90% at 50% 40%,#1a1e24 0%,#090a0c 70%);border:1px solid rgba(255,255,255,.08);overflow:hidden}
+  .wd-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+  .wd-tag{position:absolute;left:14px;bottom:12px;font-size:12px;color:#c3cad0;background:rgba(5,6,7,.6);padding:4px 8px}
+  @media (max-width:900px){.wrapdemo{grid-template-columns:1fr}.wd-stage{order:-1}}
+
   /* ---------- Responsive ---------- */
   @media (max-width:900px){
     header nav{display:none}
@@ -177,6 +189,11 @@
   }
   @media (max-width:640px){.bk-l{display:none}.hd-r{gap:6px}.shop-m,.book{padding:7px 10px;font-size:13px;white-space:nowrap}.mark{font-size:19px;gap:7px}.mark img{width:28px;height:auto}}
 </style>
+<link rel="canonical" href="https://sky46detailcenter.com/">
+<meta property="og:url" content="https://sky46detailcenter.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "SKY46 Detail Center", "legalName": "Fourtysix Automotives Ltd", "url": "https://sky46detailcenter.com/", "logo": "https://sky46detailcenter.com/logo.png", "image": "https://sky46detailcenter.com/hero-ferrari.jpg", "telephone": "+357 96 857595", "address": {"@type": "PostalAddress", "streetAddress": "Mykonou 34", "addressLocality": "Tseri", "postalCode": "2480", "addressRegion": "Nicosia", "addressCountry": "CY"}, "areaServed": "Cyprus", "description": "Paint protection film (PPF), ceramic coating, paint correction, vinyl wraps and premium detailing in Tseri, Nicosia, Cyprus.", "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Paint Protection Film (PPF)"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ceramic coating"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Paint correction"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vinyl wrap colour change"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Premium car detailing"}}]}</script>
 </head>
 <body>
 
@@ -246,9 +263,26 @@
       <p><strong class="g">Use what we use.</strong> The same professional products we trust on supercars, ready to take home.</p>
       <a class="btn" href="shop/">Shop the products</a>
     </div>
-    <div class="shop-band pad">
-      <p><strong class="g">See your car in a new colour.</strong> Pick your car, try 3M, Avery Dennison and Arlon wraps and spin it 360° before you book.</p>
-      <a class="btn" href="visualiser/">Try the wrap visualiser</a>
+    <div class="wrapdemo pad" id="wrap-preview">
+      <div class="wd-text">
+        <p><strong class="g">See your car in a new colour.</strong> Pick your car, try more than 380 colours from 3M, Avery Dennison and Arlon, and spin it 360° before you book.</p>
+        <div class="wd-sw" role="group" aria-label="Try a colour on the preview car">
+          <button data-c="G15" style="--c:#f2c500" aria-label="3M Gloss Bright Yellow"></button>
+          <button data-c="SW900-648-O" style="--c:#5b9fb8" aria-label="Avery Dennison Gloss Metallic Sea Breeze Blue"></button>
+          <button data-c="S347" style="--c:#1d4c9c" aria-label="3M Satin Perfect Blue"></button>
+          <button data-c="429" style="--c:#b6e01c" aria-label="Arlon Gloss Electric Lime"></button>
+          <button data-c="GP281" style="--c:linear-gradient(135deg,#5a2d8a,#1d8a7a)" aria-label="3M Gloss Flip Psychedelic"></button>
+          <button data-c="SW900-190-O" style="--c:#0b0c0e" aria-label="Avery Dennison Gloss Black"></button>
+          <button data-c="G24" style="--c:#e0541a" aria-label="3M Gloss Deep Orange"></button>
+          <button data-c="460" style="--c:#c2638f" aria-label="Arlon Satin Paradise Pink Metallic"></button>
+        </div>
+        <p class="wd-now" id="wdNow" aria-live="polite">&nbsp;</p>
+        <a class="btn" href="visualiser/">Try it on your car</a>
+      </div>
+      <a class="wd-stage" href="visualiser/" aria-label="Open the wrap visualiser">
+        <iframe id="wdFrame" title="Live preview of the wrap visualiser: a supercar changing wrap colours" tabindex="-1" data-src="visualiser/?demo"></iframe>
+        <span class="wd-tag">Live 3D preview</span>
+      </a>
     </div>
   </section>
 
@@ -362,6 +396,17 @@
     }), { threshold: .15 });
     vids.forEach(v => io.observe(v));
   }
+</script>
+<script>
+/* homepage wrap preview: load the live 3D car only when it scrolls into view */
+(()=>{ const f=document.getElementById('wdFrame'); if(!f) return; const now=document.getElementById('wdNow');
+  const load=()=>{ if(!f.src) f.src=f.dataset.src; };
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ load(); io.disconnect(); } },{rootMargin:'300px'}); io.observe(f); } else load();
+  const btns=[...document.querySelectorAll('.wd-sw button')];
+  addEventListener('message',e=>{ const d=e.data&&e.data.sky46wrap; if(!d||e.source!==f.contentWindow) return;
+    now.textContent=`${d.brand} ${d.name}${d.code?' ('+d.code+')':''}`; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===d.code)); });
+  btns.forEach(b=>b.onclick=()=>{ load(); f.contentWindow&&f.contentWindow.postMessage({sky46pick:b.dataset.c},location.origin); });
+})();
 </script>
 </body>
 </html>
