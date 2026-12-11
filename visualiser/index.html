@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>if(/[?&]demo\b/.test(location.search)) document.documentElement.classList.add('demo');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wrap visualiser | SKY46 Detail Center</title>
@@ -95,8 +96,17 @@
     .btn{min-height:44px;padding:10px 12px}
     .hint{right:150px;font-size:12px;line-height:1.3}
   }
+  /* demo mode: the bare 3D stage, embedded as a live preview on the homepage */
+  html.demo,html.demo body{height:100%;overflow:hidden;background:transparent}
+  html.demo header,html.demo .intro,html.demo .side,html.demo footer,html.demo #spinCtl,html.demo #hint3d,html.demo .label{display:none!important}
+  html.demo .app{display:block;min-height:0;height:100%;border:0}
+  html.demo .stage{height:100%;min-height:0;cursor:grab}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<link rel="canonical" href="https://sky46detailcenter.com/visualiser/">
+<meta property="og:image" content="https://sky46detailcenter.com/hero-ferrari.jpg">
+<meta property="og:url" content="https://sky46detailcenter.com/visualiser/">
+<meta property="og:type" content="website">
 </head>
 <body>
 <header class="pad">
@@ -813,6 +823,18 @@ drawBrands(); drawSwatches();
 // start on a popular colour so the car is not grey
 pickWrap('3M', W['3M'].items.find(w=>w[1]==='S261')); drawSwatches();
 /* photo upload switched off: always open the 3D view */ if(location.hash==='#photo') history.replaceState(null,'',location.pathname+location.search);
+
+/* ---------------- homepage preview: ?demo shows the supercar cycling through wraps; the homepage can pick a colour ---------------- */
+if(document.documentElement.classList.contains('demo')){
+  const PICKS=[['3M','G15'],['Avery Dennison','SW900-648-O'],['3M','S347'],['Arlon','429'],['3M','GP281'],['Avery Dennison','SW900-190-O'],['3M','G24'],['Arlon','460']];
+  const find=([b,c])=>{ const w=(W[b]&&W[b].items||[]).find(x=>x[1]===c); return w?{b,w}:null; };
+  const list=PICKS.map(find).filter(Boolean); let k=0, timer=null;
+  const show=x=>{ pickWrap(x.b,x.w); try{ parent.postMessage({sky46wrap:{brand:x.b,name:x.w[0],code:x.w[1],hex:x.w[3]}},'*'); }catch{} };
+  const cycle=()=>{ clearInterval(timer); timer=setInterval(()=>{ k=(k+1)%list.length; show(list[k]); },2600); };
+  setBody('supercar'); S.bodyLocked=true; controls.autoRotate=!reduce; resize(); if(list[0]) show(list[0]); cycle();
+  addEventListener('message',e=>{ const d=e.data&&e.data.sky46pick; if(!d) return; const i=list.findIndex(x=>x.w[1]===d); if(i>=0){ k=i; show(list[i]); cycle(); } });
+  window.SKY46_DEMO_LIST=list.map(x=>({brand:x.b,name:x.w[0],code:x.w[1],hex:x.w[3],hex2:x.w[4]||null}));
+}
 </script>
 </body>
 </html>
