@@ -877,18 +877,7 @@ if(document.documentElement.classList.contains('demo')){
   canvas.style.transition='opacity .6s'; canvas.style.opacity='0';
   const wait=document.createElement('div'); wait.textContent='Loading the 3D car…'; wait.style.cssText='position:absolute;inset:0;display:grid;place-items:center;color:#9aa4a9;font-size:14px;pointer-events:none'; $('#stage').appendChild(wait);
   const reveal=()=>{ if(car===detailed){ canvas.style.opacity='1'; wait.remove(); try{ parent.postMessage({sky46ready:true},'*'); }catch{} } else setTimeout(reveal,300); };
-  if(/[?&]car=rr\b/.test(location.search)){ /* Range Rover Sport (3D model by unntech, CC BY 4.0) */
-    canvas.style.display='none'; sf.hidden=false; sf.style.background='transparent';
-    const client=new window.Sketchfab('1.12.1',sf);
-    client.init('640826210d2a4be9ae6e638fec1e84fa',{autostart:1,preload:1,autospin:reduce?0:0.12,transparent:1,ui_infos:0,ui_controls:0,ui_stop:0,ui_hint:0,ui_inspector:0,ui_ar:0,ui_help:0,ui_settings:0,ui_vr:0,ui_fullscreen:0,ui_annotations:0,ui_watermark:0,ui_watermark_link:0,ui_loading:0,ui_theme:'dark',
-      success(api){ sfApi=api; api.start(); api.addEventListener('viewerready',()=>{
-        api.getAnnotationList((e,l)=>{ (l||[]).forEach((_,i)=>{ try{ api.hideAnnotation(i); }catch{} }); });
-        api.getMaterialList((e,mats)=>{ allMats=mats||[]; paintMats=allMats.filter(m=>/Firenze_Red/.test(m.name));
-          const pl=allMats.find(m=>m.name==='material'); if(pl){ ['AlbedoPBR','DiffuseColor','Matcap'].forEach(k=>{ const c=pl.channels[k]; if(c){ delete c.texture; c.color=[0.03,0.03,0.035]; } }); api.setMaterial(pl); }
-          realOn=true; try{ api.setCameraLookAt([7.886,-6.740,2.932],[2.180,4.870,1.332],0); }catch{}
-          if(list[0]) show(list[0]); cycle(); setTimeout(()=>{ wait.remove(); try{ parent.postMessage({sky46ready:true},'*'); }catch{} },600); }); }); },
-      error(){ setBody('supercar'); S.bodyLocked=true; canvas.style.display=''; sf.hidden=true; resize(); if(list[0]) show(list[0]); cycle(); reveal(); } });
-  } else { setBody('supercar'); S.bodyLocked=true; controls.autoRotate=!reduce; resize(); if(list[0]) show(list[0]); cycle(); reveal(); }
+  setBody('supercar'); S.bodyLocked=true; controls.autoRotate=!reduce; resize(); if(list[0]) show(list[0]); cycle(); reveal();
   setTimeout(()=>{ if(canvas.style.opacity==='0'){ canvas.style.opacity='1'; wait.remove(); } },45000);
   addEventListener('message',e=>{ const d=e.data&&e.data.sky46pick; if(!d) return; const i=list.findIndex(x=>x.w[1]===d); if(i>=0){ k=i; show(list[i]); cycle(); } });
   window.SKY46_DEMO_LIST=list.map(x=>({brand:x.b,name:x.w[0],code:x.w[1],hex:x.w[3],hex2:x.w[4]||null}));
