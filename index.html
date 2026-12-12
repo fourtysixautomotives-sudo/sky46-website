@@ -59,8 +59,8 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
   header nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
   .book{border:1px solid rgba(238,243,243,.5);padding:10px 18px;text-decoration:none}
   .hd-r{display:flex;gap:10px;align-items:center}
-  .shop-m{display:none;text-decoration:none;padding:8px 14px;background:var(--grad);color:#fff;font-size:14px}
-  .book:hover{background:var(--grad);border-color:transparent}
+  .shop-m{display:none;text-decoration:none;padding:8px 14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(160,140,255,.45);color:var(--light);font-size:14px}
+  .book:hover{border-color:var(--cyan)}
 
   /* ---------- Hero: three clips, three words ---------- */
   .hero{position:relative;height:100svh;min-height:620px;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
@@ -84,8 +84,8 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
   .intro h2{font-size:clamp(34px,4.6vw,78px)}
   .intro p{color:#c9d0d3;max-width:52ch;margin-bottom:28px}
   .intro .care{color:var(--light);font-size:20px;font-weight:450}
-  .btn{display:inline-block;background:var(--grad);color:#fff;padding:16px 28px;text-decoration:none;font-weight:600;font-size:16px;background-size:150% 100%;transition:background-position .4s}
-  .btn:hover{background-position:100% 0}
+  .btn{display:inline-block;background:rgba(255,255,255,.04);color:var(--light);box-shadow:inset 0 0 0 1px rgba(160,140,255,.45);padding:16px 28px;text-decoration:none;font-weight:600;font-size:16px;transition:box-shadow .3s}
+  .btn:hover{box-shadow:inset 0 0 0 1px var(--cyan)}
   .btn.ghost{background:rgba(255,255,255,.04);color:var(--light);box-shadow:inset 0 0 0 1px rgba(160,140,255,.45);margin-left:10px}
   .btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--cyan)}
 
@@ -153,7 +153,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
   .contact .info .btn,.intro .btn{margin:0 10px 10px 0}
   .contact dt{max-width:16ch}
   .work .hint a{color:var(--cyan)}
-  .shop-float{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--grad);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;box-shadow:0 10px 30px rgba(111,127,220,.35);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+  .shop-float{position:fixed;right:18px;bottom:18px;z-index:30;background:rgba(15,17,20,.92);box-shadow:inset 0 0 0 1px rgba(160,140,255,.55);color:var(--light);text-decoration:none;font-weight:700;padding:14px 22px;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
   .shop-float.on{opacity:1;transform:none;pointer-events:auto}
   footer{color:var(--steel);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:30px;font-size:14px;color:var(--steel)}
 
@@ -328,7 +328,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 .pack ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;margin:16px 0 20px}
 .pack li{font-size:14px;padding:4px 10px;background:rgba(63,224,240,.08);color:#bfeff6}
 .pack p{font-size:15px;color:#c3cad0;margin:14px 0 20px}
-.btn{display:inline-block;background:var(--grad);color:#fff;padding:14px 24px;text-decoration:none;font-weight:600;font-size:16px}
+
 .fine{font-size:13px;color:var(--steel);margin-top:4px}
 .pack .btn{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(160,140,255,.45);color:var(--light)}
 .pack .btn:hover{box-shadow:inset 0 0 0 1px var(--cyan)}
