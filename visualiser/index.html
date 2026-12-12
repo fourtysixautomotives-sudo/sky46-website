@@ -106,6 +106,17 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
   html.demo .app{display:block;min-height:0;height:100%;border:0}
   html.demo .stage{height:100%;min-height:0;cursor:grab}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  /* bold menu + plain buttons, same as the homepage */
+  header nav a{color:#fff;font-weight:700;letter-spacing:.02em;text-shadow:0 1px 1px rgba(0,0,0,.9)}
+  .nbr{display:none}
+  @media(max-width:900px){header{flex-wrap:wrap;row-gap:10px}header nav{display:flex;order:3;width:100%;flex-wrap:wrap;justify-content:center;gap:10px 20px;font-size:14px;overflow:visible;white-space:normal}header nav a{white-space:nowrap;line-height:1.35}}
+  @media(max-width:640px){header nav .nbr{display:block;flex-basis:100%;height:0}}
+  .tabs button[aria-selected=true]{background:rgba(160,140,255,.16);box-shadow:inset 0 0 0 1px rgba(160,140,255,.85);border-color:transparent;color:#fff}
+  .chip[aria-pressed=true]{background:rgba(160,140,255,.16);box-shadow:inset 0 0 0 1px rgba(160,140,255,.85);border-color:transparent;color:#fff}
+  .step h2 b{background:transparent;box-shadow:inset 0 0 0 1px rgba(160,140,255,.85)}
+  .btn{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(160,140,255,.45);color:#fff}.btn:hover{box-shadow:inset 0 0 0 1px var(--cyan)}
+  .btn.ghost{border:0}
 </style>
 <link rel="canonical" href="https://sky46detailcenter.com/visualiser/">
 <meta property="og:image" content="https://sky46detailcenter.com/hero-ferrari.jpg">
@@ -115,7 +126,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 <body>
 <header class="pad">
   <a class="mark" href="../"><img src="../logo.png" alt="" width="32" height="35">SKY46<span>Detail Center</span></a>
-  <nav aria-label="Main"><a href="../#services">Services</a><a href="../#work">Work</a><a href="./">3D wrap</a><a href="../shop/">E-shop</a><a href="../#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="../#services">Services</a><a href="../#studio">Studio</a><a href="../#about">About</a><a href="../#work">Work</a><span class="nbr"></span><a href="./" aria-current="page">3D wrap</a><a href="../shop/">E-shop</a><a href="https://sky46.setmore.com/" target="_blank" rel="noopener">Book a wash</a><a href="../#contact">Contact</a></nav>
 </header>
 
 <section class="intro pad">
