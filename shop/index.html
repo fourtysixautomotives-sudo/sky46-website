@@ -182,9 +182,9 @@ const prod = id => S.products.find(p=>p.id===id);
 async function load(){
   if(!sb) throw new Error('offline');
   const [p,c,s] = await Promise.all([
-    sb.from('products').select('*').eq('active',true).order('created_at',{ascending:false}),
+    sb.from('products').select('id,name,slug,sku,brand,description,category_id,price,compare_at_price,stock,low_stock_at,weight_g,images,active,created_at,updated_at').eq('active',true).order('created_at',{ascending:false}),
     sb.from('categories').select('*').order('position'),
-    sb.from('settings').select('*').eq('id',1).maybeSingle()]);
+    sb.from('settings').select('id,shop_name,phone,address,currency,vat_rate,shipping_flat,free_shipping_over,pickup_enabled').eq('id',1).maybeSingle()]);
   if(p.error) throw p.error;
   S.products = p.data||[]; S.categories = c.data||[]; S.settings = s.data||{};
   cart = cart.filter(l=>prod(l.id)); saveCart();
