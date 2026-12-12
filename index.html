@@ -203,15 +203,16 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
   /* phones/tablets: full menu like desktop, on its own row */
   @media (max-width:900px){
     header{flex-wrap:wrap;row-gap:10px}
-    header nav{display:flex;order:3;width:100%;flex-wrap:wrap;justify-content:center;gap:8px 20px;font-size:14px;padding-top:4px}
-    header nav a{white-space:nowrap}
+    header nav{display:flex;order:3;width:100%;flex-wrap:wrap;justify-content:center;gap:10px 20px;font-size:14px;padding-top:2px}
+    header nav a{white-space:nowrap;line-height:1.35}
     .hd-r .shop-m{display:none}
     .shop-m,.book{font-weight:700;color:#fff;letter-spacing:.02em}
     .contact .btn.ghost + .btn.ghost{margin-left:0}
-    header nav .nbr{display:block;flex-basis:100%;height:0}
     html{scroll-padding-top:140px}
   }
-  @media (max-width:640px){.bk-l{display:inline}svg.car .lbl{font-size:60px;stroke-width:12px}footer{padding-bottom:96px}}
+  @media (max-width:640px){.bk-l{display:inline}header nav .nbr{display:block;flex-basis:100%;height:0}svg.car .lbl{font-size:60px;stroke-width:12px}}
+  footer{padding-bottom:96px}
+  .contact .info .btn.ghost,.contact .info .btn.ghost + .btn.ghost{margin-left:0}
 </style>
 <meta name="google-site-verification" content="zR6wKVcK-4zAjRq9iMgSL7qaD-byVSUjyY3SyKUUm0o" />
 <link rel="prefetch" href="https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/ferrari.glb" crossorigin="anonymous">
