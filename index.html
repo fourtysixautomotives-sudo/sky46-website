@@ -199,6 +199,19 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
     .book{padding:8px 12px;font-size:14px}
   }
   @media (max-width:640px){.bk-l{display:none}.hd-r{gap:6px}.shop-m,.book{padding:7px 10px;font-size:13px;white-space:nowrap}.mark{font-size:19px;gap:7px}.mark img{width:28px;height:auto}}
+  .nbr{display:none}
+  /* phones/tablets: full menu like desktop, on its own row */
+  @media (max-width:900px){
+    header{flex-wrap:wrap;row-gap:10px}
+    header nav{display:flex;order:3;width:100%;flex-wrap:wrap;justify-content:center;gap:8px 20px;font-size:14px;padding-top:4px}
+    header nav a{white-space:nowrap}
+    .hd-r .shop-m{display:none}
+    .shop-m,.book{font-weight:700;color:#fff;letter-spacing:.02em}
+    .contact .btn.ghost + .btn.ghost{margin-left:0}
+    header nav .nbr{display:block;flex-basis:100%;height:0}
+    html{scroll-padding-top:140px}
+  }
+  @media (max-width:640px){.bk-l{display:inline}svg.car .lbl{font-size:60px;stroke-width:12px}footer{padding-bottom:96px}}
 </style>
 <meta name="google-site-verification" content="zR6wKVcK-4zAjRq9iMgSL7qaD-byVSUjyY3SyKUUm0o" />
 <link rel="prefetch" href="https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/ferrari.glb" crossorigin="anonymous">
@@ -217,6 +230,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
     <a href="#studio">Studio</a>
     <a href="#about">About</a>
     <a href="#work">Work</a>
+    <span class="nbr"></span>
     <a href="visualiser/">3D wrap</a>
     <a href="shop/">E-shop</a>
     <a href="https://sky46.setmore.com/" target="_blank" rel="noopener">Book a wash</a>
