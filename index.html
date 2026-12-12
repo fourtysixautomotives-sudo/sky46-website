@@ -300,6 +300,89 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
     </div>
   </section>
 
+  <style>
+.ppf{padding-top:clamp(70px,8vw,120px);padding-bottom:clamp(70px,8vw,120px);max-width:1400px;margin:auto}
+.ppf h2{font-size:clamp(34px,4.6vw,70px);font-weight:900;line-height:1.02;text-transform:uppercase;max-width:16ch}
+.ppf h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ppf .lede{max-width:58ch;color:#c3cad0;margin-top:18px}
+.ppf-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:44px}
+.stage{position:relative}
+.stage figcaption{font-size:13px;color:var(--steel);text-align:center;margin-top:6px}
+.shot{position:relative}.shot img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 62% 64% at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 64% at 50% 52%,#000 62%,transparent 100%)}
+.car{position:absolute;inset:0;width:100%;height:100%}
+.car .dot{fill:var(--cyan);stroke:rgba(63,224,240,.35);stroke-width:14;opacity:0;transition:opacity .35s}
+.car .ln{stroke:var(--cyan);stroke-width:2;fill:none;opacity:0;transition:opacity .35s}
+.car .lbl{font:600 34px Tektur,sans-serif;fill:var(--light);opacity:0;transition:opacity .35s;paint-order:stroke;stroke:#050607;stroke-width:6px}
+.car.risk .r .dot,.car.risk .r .ln,.car.risk .r .lbl,.car.full .dot,.car.full .lbl.f{opacity:1}
+@media (prefers-reduced-motion:no-preference){.car .dot{animation:pulse 2.4s ease-in-out infinite}}
+@keyframes pulse{50%{stroke-width:26;stroke:rgba(154,79,192,.35)}}
+.tabs{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.tabs button{font:500 15px Tektur,sans-serif;color:var(--light);background:rgba(255,255,255,.04);border:0;box-shadow:inset 0 0 0 1px rgba(160,140,255,.45);padding:10px 18px;min-height:44px;cursor:pointer}
+
+.packs{display:grid;gap:16px}
+.pack{background:rgba(28,31,34,.6);box-shadow:inset 0 0 0 1px rgba(160,140,255,.28);padding:26px 26px 24px;cursor:pointer;transition:box-shadow .3s,background .3s}
+
+.pack h3{font-size:22px;font-weight:700;line-height:1.2}
+.pack .from{font-size:18px;font-weight:700;color:var(--light);text-transform:uppercase;letter-spacing:.08em;margin-top:14px}
+.pack .price{font-size:clamp(40px,4vw,54px);font-weight:900;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pack ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;margin:16px 0 20px}
+.pack li{font-size:14px;padding:4px 10px;background:rgba(63,224,240,.08);color:#bfeff6}
+.pack p{font-size:15px;color:#c3cad0;margin:14px 0 20px}
+.btn{display:inline-block;background:var(--grad);color:#fff;padding:14px 24px;text-decoration:none;font-weight:600;font-size:16px}
+.fine{font-size:13px;color:var(--steel);margin-top:4px}
+.pack .btn{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(160,140,255,.45);color:var(--light)}
+.pack .btn:hover{box-shadow:inset 0 0 0 1px var(--cyan)}
+
+@media (max-width:900px){.ppf-grid{grid-template-columns:1fr}}
+</style>
+<section class="ppf pad" id="ppf" aria-labelledby="ppf-h">
+  <h2 id="ppf-h">Protect where the <span>stones hit first.</span></h2>
+  <p class="lede">Clear, self-healing paint protection film over the original paint. Start with the risk areas at the front of the car, or cover every painted panel.</p>
+
+  <div class="ppf-grid">
+    <figure class="stage">
+      <div class="shot"><img src="ppf-range-rover-sport.jpg" alt="Black 2025 Range Rover Sport, front three-quarter view" width="1500" height="900">
+      <svg class="car risk" id="car" viewBox="0 0 1500 900" aria-hidden="true"><g class="r"><path class="ln" d="M585 333L300 118"/><circle class="dot" cx="585" cy="333" r="9"/><text class="lbl" x="300" y="126" text-anchor="start">Bonnet</text></g><g class="r"><path class="ln" d="M735 421L90 280"/><circle class="dot" cx="735" cy="421" r="9"/><text class="lbl" x="90" y="288" text-anchor="start">Headlights</text></g><g class="r"><path class="ln" d="M525 634L180 829"/><circle class="dot" cx="525" cy="634" r="9"/><text class="lbl" x="180" y="837" text-anchor="start">Front bumper</text></g><g class="r"><path class="ln" d="M926 465L1425 586"/><circle class="dot" cx="926" cy="465" r="9"/><text class="lbl" x="1425" y="594" text-anchor="end">Wings</text></g><g class="r"><path class="ln" d="M1095 255L1425 136"/><circle class="dot" cx="1095" cy="255" r="9"/><text class="lbl" x="1425" y="144" text-anchor="end">Mirrors</text></g><circle class="dot f" cx="1095" cy="450" r="9"/><circle class="dot f" cx="1200" cy="378" r="9"/><circle class="dot f" cx="930" cy="135" r="9"/><circle class="dot f" cx="1245" cy="288" r="9"/><circle class="dot f" cx="300" cy="414" r="9"/><text class="lbl f" x="750" y="60" text-anchor="middle">Every painted panel</text></svg></div>
+      <figcaption>Example: 2025 Range Rover Sport in black · 3D model by unntech (CC BY 4.0)</figcaption>
+      <div class="tabs" role="group" aria-label="Show coverage">
+        <button type="button" id="tRisk" aria-pressed="true">Risk areas</button>
+        <button type="button" id="tFull" aria-pressed="false">Full PPF</button>
+      </div>
+    </figure>
+
+    <div class="packs">
+      <article class="pack on" id="pRisk">
+        <h3>Risk areas</h3>
+        <ul><li>Front bumper</li><li>Bonnet</li><li>Headlights</li><li>Front wings</li><li>Mirrors</li></ul>
+        <p class="from">From</p>
+        <p class="price" style="margin:0">€1,500</p>
+        <p>The panels that take stone chips and road debris first, covered edge to edge.</p>
+        <a class="btn" href="#contact">Get a quotation</a>
+      </article>
+      <article class="pack" id="pFull">
+        <h3>Full PPF</h3>
+        <ul><li>Every painted panel</li><li>Headlights</li><li>Mirrors</li></ul>
+        <p class="from">From</p>
+        <p class="price" style="margin:0">€4,000</p>
+        <p>The whole car in clear film, so the original paint stays as new.</p>
+        <a class="btn" href="#contact">Get a quotation</a>
+      </article>
+      <p class="fine">Prices shown for a 2025 Range Rover Sport. Your exact price depends on the car and the film.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+  const car=document.getElementById('car'),tR=document.getElementById('tRisk'),tF=document.getElementById('tFull'),pR=document.getElementById('pRisk'),pF=document.getElementById('pFull');
+  const set=m=>{car.classList.toggle('risk',m==='risk');car.classList.toggle('full',m==='full');tR.setAttribute('aria-pressed',m==='risk');tF.setAttribute('aria-pressed',m==='full');pR.classList.toggle('on',m==='risk');pF.classList.toggle('on',m==='full')};
+  tR.onclick=()=>set('risk');tF.onclick=()=>set('full');
+  pR.addEventListener('mouseenter',()=>set('risk'));pF.addEventListener('mouseenter',()=>set('full'));
+  pR.addEventListener('click',e=>{if(e.target.tagName!=='A')set('risk')});pF.addEventListener('click',e=>{if(e.target.tagName!=='A')set('full')});
+}
+</script>
+
+
   <section id="studio" class="studio">
     <div class="studio-head pad">
       <h2 class="wide">Inside the studio.</h2>
