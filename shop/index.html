@@ -119,6 +119,16 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
   @media(max-width:900px){header{flex-wrap:wrap;row-gap:10px;padding-top:14px;padding-bottom:12px}header nav{order:3;width:100%;gap:20px;font-size:14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}header nav::-webkit-scrollbar{display:none}.hero{grid-template-columns:1fr}.mark span{display:none}}
   @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .b{padding:12px}.price b{font-size:17px}.row2{grid-template-columns:1fr}.tools{gap:10px}.chips{margin-bottom:0;width:100%}.tools input{width:100%}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* bold menu + plain buttons, same as the homepage */
+  header nav a{color:#fff;font-weight:700;letter-spacing:.02em;text-shadow:0 1px 1px rgba(0,0,0,.9)}
+  .nbr{display:none}
+  @media(max-width:900px){header{flex-wrap:wrap;row-gap:10px}header nav{display:flex;order:3;width:100%;flex-wrap:wrap;justify-content:center;gap:10px 20px;font-size:14px;overflow:visible;white-space:normal}header nav a{white-space:nowrap;line-height:1.35}}
+  @media(max-width:640px){header nav .nbr{display:block;flex-basis:100%;height:0}}
+  .cartbtn{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(160,140,255,.45);color:#fff;font-weight:700}.cartbtn:hover{box-shadow:inset 0 0 0 1px var(--cyan)}
+  .chip[aria-pressed=true]{background:rgba(160,140,255,.16);box-shadow:inset 0 0 0 1px rgba(160,140,255,.85);border-color:transparent;color:#fff}
+  .tag.sale{background:rgba(160,140,255,.22);color:#fff}
+  .btn{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(160,140,255,.45);color:#fff}.btn:hover{box-shadow:inset 0 0 0 1px var(--cyan)}
 </style>
 <link rel="canonical" href="https://sky46detailcenter.com/shop/">
 <meta property="og:title" content="SKY46 Shop | Professional detailing products in Cyprus">
@@ -130,13 +140,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 <body>
 <header class="pad">
   <a class="mark" href="../"><img src="../logo.png" alt="">SKY46<span>Detail Center</span></a>
-  <nav aria-label="Main">
-    <a href="../#services">Services</a>
-    <a href="../#studio">Studio</a>
-    <a href="./" aria-current="page">E-shop</a>
-    <a href="https://sky46.setmore.com/" target="_blank" rel="noopener">Book a wash</a>
-    <a href="../#contact">Contact</a>
-  </nav>
+  <nav aria-label="Main"><a href="../#services">Services</a><a href="../#studio">Studio</a><a href="../#about">About</a><a href="../#work">Work</a><span class="nbr"></span><a href="../visualiser/">3D wrap</a><a href="./" aria-current="page">E-shop</a><a href="https://sky46.setmore.com/" target="_blank" rel="noopener">Book a wash</a><a href="../#contact">Contact</a></nav>
   <button class="cartbtn" id="cartbtn" aria-label="Open cart">Cart <span class="count" id="count">0</span></button>
 </header>
 
