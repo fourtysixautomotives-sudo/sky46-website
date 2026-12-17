@@ -216,6 +216,9 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 
   /* top bar always black */
   header,header.solid{background:#000;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 0 rgba(160,140,255,.18)}
+
+  /* phones/tablets: bar sits above the videos instead of covering them */
+  @media (max-width:900px){header{position:sticky;top:0}}
 </style>
 <meta name="google-site-verification" content="zR6wKVcK-4zAjRq9iMgSL7qaD-byVSUjyY3SyKUUm0o" />
 <link rel="prefetch" href="https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/ferrari.glb" crossorigin="anonymous">
