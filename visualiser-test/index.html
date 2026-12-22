@@ -781,7 +781,8 @@ const GENS=[
 ];
 function gensFor(make,model){ const mk=(make||'').replace('Mercedes-Benz','Mercedes').replace('Mercedes-AMG','Mercedes'); return GENS.filter(g=>mk.startsWith(g[0])&&g[1].test(model||'')).flatMap(g=>g[2]); }
 /* the year a 3D model was built for: a year in its name, else the middle of a chassis code in its name */
-function modelYear(name,gens){ const y=(name.match(/\b(19[5-9]\d|20[0-3]\d)\b/)||[])[1]; if(y) return {from:+y,to:+y};
+function modelYear(name,gens){ const rg=name.match(/\b(19[5-9]\d|20[0-3]\d)\s*[-–]\s*(19[5-9]\d|20[0-3]\d)\b/); if(rg) return {from:+rg[1],to:+rg[2]};   // a range like 2004-2012
+  const y=(name.match(/\b(19[5-9]\d|20[0-3]\d)\b/)||[])[1]; if(y) return {from:+y,to:+y};
   for(const [c,a,b] of gens){ if(new RegExp('(^|[^a-z0-9])'+c.replace('.','\\.')+'(?![0-9])','i').test(name)) return {from:a,to:b}; } return null; }
 function codeFor(gens,year){ const hits=gens.filter(([c,a,b])=>year>=a&&year<=b); return hits.length?hits[0][0]:''; }
 function rankResults(list, make, model, year){
@@ -826,7 +827,6 @@ function loadReal(auto){ if(!auto) autoTries=0;
     success(api){ sfApi=api; api.start(); api.addEventListener('viewerready',()=>{ $('#sfLoading').textContent='Finding the paintwork…';
         api.getMaterialList(async (err,mats)=>{ if(err) return; allMats=mats; const myIndex=sfIndex;
           try{ paintMats=await detectPaint(api,mats); }catch(e){ paintMats=[]; }
-          if(paintMats.some(x=>x.channels&&x.channels.Matcap&&x.channels.Matcap.enable)) paintMats=[];   // 'matcap' models have the light painted into a picture, so a new colour comes out blotchy: use another version
           if(myIndex!==sfIndex || sfApi!==api) return; $('#sfLoading').hidden=true;
           if(!paintMats.length){ // this model's paint isn't a separate part, so recolouring would change wheels, glass and seats too: try the next version
             if(autoTries<sfResults.length-1){ autoTries++; sfIndex=(sfIndex+1)%sfResults.length; $('#realMsg').textContent='This 3D version can’t be wrapped cleanly, trying another…'; return loadReal(true); }
@@ -888,6 +888,7 @@ function applyReal(){
   const M={gmetal:.65,smetal:.6,mmetal:.55,chrome:1,brushed:.85,flip:.5,sflip:.45}[f] ?? 0;
   const CC={gloss:1,highgloss:1,gmetal:1,flip:1,chrome:1,satin:.3,smetal:.3,sflip:.3,carbon:.5}[f] ?? 0;
   paintMats.forEach(m=>{ const c=m.channels||{};
+    if(c.Matcap&&c.Matcap.enable){ c.Matcap.enable=false; if(c.AlbedoPBR) c.AlbedoPBR.enable=true; }   // 'matcap' paint has the light baked into a picture, which makes a new colour blotchy: light it normally instead
     ['AlbedoPBR','DiffusePBR','DiffuseColor'].forEach(k=>{ if(c[k]){ c[k].enable=true; c[k].color=col.slice(); c[k].factor=1; delete c[k].texture; } });
     if(c.RoughnessPBR){ c.RoughnessPBR.enable=true; c.RoughnessPBR.factor=R; delete c.RoughnessPBR.texture; }
     if(c.GlossinessPBR){ c.GlossinessPBR.enable=true; c.GlossinessPBR.factor=1-R; delete c.GlossinessPBR.texture; }
