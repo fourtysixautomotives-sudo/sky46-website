@@ -826,6 +826,7 @@ function loadReal(auto){ if(!auto) autoTries=0;
     success(api){ sfApi=api; api.start(); api.addEventListener('viewerready',()=>{ $('#sfLoading').textContent='Finding the paintwork…';
         api.getMaterialList(async (err,mats)=>{ if(err) return; allMats=mats; const myIndex=sfIndex;
           try{ paintMats=await detectPaint(api,mats); }catch(e){ paintMats=[]; }
+          if(paintMats.some(x=>x.channels&&x.channels.Matcap&&x.channels.Matcap.enable)) paintMats=[];   // 'matcap' models have the light painted into a picture, so a new colour comes out blotchy: use another version
           if(myIndex!==sfIndex || sfApi!==api) return; $('#sfLoading').hidden=true;
           if(!paintMats.length){ // this model's paint isn't a separate part, so recolouring would change wheels, glass and seats too: try the next version
             if(autoTries<sfResults.length-1){ autoTries++; sfIndex=(sfIndex+1)%sfResults.length; $('#realMsg').textContent='This 3D version can’t be wrapped cleanly, trying another…'; return loadReal(true); }
